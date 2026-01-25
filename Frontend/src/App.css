@@ -1,0 +1,84 @@
+/* TOPBAR */
+.topbar {
+  background: #28915e;
+  font-size: 14px;
+}
+
+/* Navbar brand color */
+.navbar-light .navbar-nav .nav-link {
+  font-weight: 500;
+  color: #0f4229;
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active {
+  color: #198754;
+}
+
+/* Dropdown style exactly like template */
+.dropdown-menu {
+  box-shadow: 0 0 45px rgba(0, 0, 0, 0.08);
+}
+
+.dropdown-item:hover {
+  background-color: #198754;
+  color: #fff;
+}
+
+/* Hover open dropdown (desktop like template) */
+@media (min-width: 992px) {
+  .navbar .dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0;
+  }
+}
+
+
+/* BUTTON */
+.btn-primary {
+  background-color: #198754;
+  border-color: #198754;
+}
+
+.btn-primary:hover {
+  background-color: #146c43;
+}
+
+/* Remove default spacing around the edges of the website */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* Ensure the green overlay covers the entire width */
+.carousel-caption {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(15, 66, 41, .6); /* This is the specific green tint from the template */
+    z-index: 1;
+}
+
+/* Ensure images don't stretch but fill the screen */
+.carousel-item img {
+    object-fit: cover;
+}
+
+.team-img {
+  background: none !important;
+}
+
+.parallax-bg {
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed; /* 👈 THIS ENABLES SCROLL */
+}
+

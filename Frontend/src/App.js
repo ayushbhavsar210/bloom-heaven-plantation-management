@@ -1,26 +1,80 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 
+/* Public Pages */
 import Home from "./page/Home";
 import About from "./page/About";
 import Services from "./page/Services";
-import Contact from "./page/Contact";
 import Project from "./page/Project";
-import Pages from "./page/Pages";
+import Contact from "./page/Contact";
 import Login from "./page/Login";
+import Signup from "./page/Signup";
+
+/* Admin */
+import AdminLayout from "./admin/AdminLayout";
+import AdminDashboard from "./admin/AdminDashboard";
+import ManageUsers from "./admin/ManageUsers";
+import ManageStaff from "./admin/ManageStaff";
+import AdminSettings from "./admin/AdminSettings";
+
+/* Staff */
+import StaffLayout from "./staff/StaffLayout";
+import StaffDashboard from "./staff/StaffDashboard";
+
+/* User */
+import UserDashboard from "./user/UserDashboard";
+
+/* Auth */
+import ProtectedRoute from "./auth/ProtectedRoute";
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/project" element={<Project />} />
-        <Route path="/pages" element={<Pages />} />
-        <Route path="/login" element={<Login />} />
-      </Routes>
-    </Router>
+    <Routes>
+      {/* ================= PUBLIC ROUTES ================= */}
+      <Route path="/" element={<Home />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/services" element={<Services />} />
+      <Route path="/project" element={<Project />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+
+      {/* ================= ADMIN ROUTES ================= */}
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute role="admin">
+            <AdminLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<AdminDashboard />} />
+        <Route path="users" element={<ManageUsers />} />
+        <Route path="staff" element={<ManageStaff />} />
+        <Route path="settings" element={<AdminSettings />} />
+      </Route>
+
+      {/* ================= STAFF ROUTES ================= */}
+      <Route
+        path="/staff"
+        element={
+          <ProtectedRoute role="staff">
+            <StaffLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<StaffDashboard />} />
+      </Route>
+
+      {/* ================= USER ROUTES ================= */}
+      <Route
+        path="/user"
+        element={
+          <ProtectedRoute role="user">
+            <UserDashboard />
+          </ProtectedRoute>
+        }
+      />
+    </Routes>
   );
 }
 

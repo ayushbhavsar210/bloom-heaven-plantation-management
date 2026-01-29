@@ -69,22 +69,13 @@ const About = () => {
 
         <div className="collapse navbar-collapse" id="navbarCollapse">
           <div className="navbar-nav ms-auto p-4 p-lg-0">
-            <Link to="/" className="nav-item nav-link active">Home</Link>
-            <Link to="/about" className="nav-item nav-link">About</Link>
-            <Link to="/services" className="nav-item nav-link">Services</Link>
-            <Link to="/contact" className="nav-item nav-link">Contact</Link>
-            <Link to="/project" className="nav-item nav-link">Project</Link>
-            <div className="nav-item dropdown">
-                    <a href="#" className="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
-                    <div className="dropdown-menu bg-light m-0">
-                        <a href="feature.html" className="dropdown-item">Features</a>
-                        <a href="quote.html" className="dropdown-item">Free Quote</a>
-                        <a href="team.html" className="dropdown-item">Our Team</a>
-                        <a href="testimonial.html" className="dropdown-item">Testimonial</a>
-                        <a href="404.html" className="dropdown-item">404 Page</a>
-                    </div>
-          </div>
-        </div>
+                            <Link to="/" className="nav-item nav-link active">Home</Link>
+                            <Link to="/about" className="nav-item nav-link">About</Link>
+                            <Link to="/services" className="nav-item nav-link">Services</Link>
+                            <Link to="/contact" className="nav-item nav-link">Contact</Link>
+                            <Link to="/project" className="nav-item nav-link">Project</Link>
+                            <Link to="/login" className="nav-item nav-link">Login</Link>
+                          </div>
           <Link
   to="/contact"
   className="btn btn-success py-4 px-lg-4 rounded-0 d-none d-lg-block"

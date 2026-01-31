@@ -1156,19 +1156,19 @@ function Home() {
 
             <div className="col-lg-3 col-md-6">
               <h4 className="text-white mb-4">Quick Links</h4>
-              <a className="btn btn-link" href="#">
+              <a className="btn btn-link" href="about">
                 About Us
               </a>
-              <a className="btn btn-link" href="#">
+              <a className="btn btn-link" href="contact">
                 Contact Us
               </a>
-              <a className="btn btn-link" href="#">
+              <a className="btn btn-link" href="services">
                 Our Services
               </a>
-              <a className="btn btn-link" href="#">
+              <a className="btn btn-link" href="terms">
                 Terms & Condition
               </a>
-              <a className="btn btn-link" href="#">
+              <a className="btn btn-link" href="support">
                 Support
               </a>
             </div>

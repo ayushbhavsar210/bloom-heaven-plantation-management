@@ -15,6 +15,9 @@ import AdminDashboard from "./admin/AdminDashboard";
 import ManageUsers from "./admin/ManageUsers";
 import ManageStaff from "./admin/ManageStaff";
 import AdminSettings from "./admin/AdminSettings";
+// Make sure these are created and imported
+import Order from "./admin/Order"; 
+import Reports from "./admin/Reports";
 
 /* Staff */
 import StaffLayout from "./staff/StaffLayout";
@@ -38,7 +41,7 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
 
-      {/* ================= ADMIN ROUTES ================= */}
+      {/* ================= ADMIN ROUTES (FIXED) ================= */}
       <Route
         path="/admin"
         element={
@@ -47,10 +50,11 @@ function App() {
           </ProtectedRoute>
         }
       >
-        <Route index element={<AdminDashboard />} />
-        <Route path="users" element={<ManageUsers />} />
+        <Route index element={<AdminDashboard />} /> 
         <Route path="staff" element={<ManageStaff />} />
-        <Route path="settings" element={<AdminSettings />} />
+        <Route path="users" element={<ManageUsers />} />
+        <Route path="order" element={<Order />} />
+        <Route path="reports" element={<Reports />} />
       </Route>
 
       {/* ================= STAFF ROUTES ================= */}

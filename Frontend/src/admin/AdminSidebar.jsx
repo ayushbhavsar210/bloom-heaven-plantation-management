@@ -1,14 +1,15 @@
 import { NavLink } from "react-router-dom";
 
 const AdminSidebar = () => {
-  return (
+ return (
     <div style={styles.sidebar}>
-      <h2 style={styles.logo}>Admin Panel</h2>
-
+      <h2 style={styles.logo}>Salon Admin</h2>
       <NavLink to="/admin" style={styles.link}>Dashboard</NavLink>
-      <NavLink to="/admin/users" style={styles.link}>Users</NavLink>
-      <NavLink to="/admin/staff" style={styles.link}>Staff</NavLink>
-      <NavLink to="/admin/settings" style={styles.link}>Settings</NavLink>
+      <NavLink to="/admin/staff" style={styles.link}>Manage Staff</NavLink>
+      <NavLink to="/admin/users" style={styles.link}>Manage Users</NavLink>
+      <NavLink to="/admin/orders" style={styles.link}>Orders</NavLink>
+      <NavLink to="/admin/reports" style={styles.link}>Reports</NavLink>
+      <NavLink to="/admin/payments" style={styles.link}>Payments</NavLink>
     </div>
   );
 };

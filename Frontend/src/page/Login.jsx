@@ -1,162 +1,115 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "bootstrap/dist/css/bootstrap.min.css";
 import { useAuth } from "../auth/AuthContext";
 
 const Login = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [animate, setAnimate] = useState(false);
 
-  const navigate = useNavigate();
   const { user, login } = useAuth();
+  const navigate = useNavigate();
 
-  // 🔹 Redirect if already logged in (persist login)
   useEffect(() => {
+    setAnimate(true);
     if (user) {
-      if (user.role === "admin") navigate("/admin");
-      else if (user.role === "staff") navigate("/staff");
-      else navigate("/user");
+      navigate(`/${user.role}`);
     }
   }, [user, navigate]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
     setLoading(true);
+    setError("");
 
-    // 🔹 Fake login (replace with backend later)
-    const fakeResponse = {
-      username,
-      role:
-        username === "admin"
-          ? "admin"
-          : username === "staff"
-          ? "staff"
-          : "user",
-    };
+    let role = "user";
+    if (username === "admin") role = "admin";
+    else if (username === "staff") role = "staff";
 
-    login(fakeResponse);
+    if (password !== "123") {
+      setError("Invalid credentials");
+      setLoading(false);
+      return;
+    }
 
-    // 🔹 Redirect based on role
-    if (fakeResponse.role === "admin") navigate("/admin");
-    else if (fakeResponse.role === "staff") navigate("/staff");
-    else navigate("/user");
-
+    await login({ username, role });
     setLoading(false);
   };
 
   return (
     <div
+      className="d-flex justify-content-center align-items-center vh-100"
       style={{
         backgroundImage:
-          'url("https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1200")',
+          "linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/img/login-bg.jpg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
-        minHeight: "100vh",
-        position: "relative",
       }}
     >
-      {/* Dark Overlay */}
       <div
+        className="card p-4 shadow-lg"
         style={{
-          position: "absolute",
-          inset: 0,
-          backgroundColor: "rgba(0,0,0,0.5)",
+          width: "360px",
+          borderRadius: "14px",
+          backgroundColor: "rgba(255,255,255,0.95)",
+          transform: animate ? "translateY(0)" : "translateY(40px)",
+          opacity: animate ? 1 : 0,
+          transition: "all 0.8s ease",
         }}
-      ></div>
-
-      {/* Content */}
-      <div
-        className="d-flex align-items-center justify-content-center"
-        style={{ minHeight: "100vh", position: "relative", zIndex: 1 }}
       >
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-md-6 col-lg-5">
-              <div className="text-center mb-5">
-                <h1 className="display-4 fw-bold text-white">🌱 Bloom Haven</h1>
-                <p className="text-white fw-bold">
-                  Manage your garden effortlessly
-                </p>
-              </div>
+        <h3 className="text-center mb-2 fw-bold">Login</h3>
+        <p className="text-center text-muted mb-4">
+          Landscape & Green Asset Management
+        </p>
 
-              <div className="card shadow-lg border-0">
-                <div className="card-body p-5">
-                  <h2
-                    className="text-center fw-bold mb-4"
-                    style={{ color: "#225635" }}
-                  >
-                    Login
-                  </h2>
+        {error && <div className="alert alert-danger">{error}</div>}
 
-                  {error && (
-                    <div className="alert alert-danger">{error}</div>
-                  )}
+        <form onSubmit={handleSubmit}>
+          <input
+            className="form-control mb-3"
+            placeholder="Username (admin / staff / user)"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            required
+          />
 
-                  <form onSubmit={handleSubmit}>
-                    <div className="mb-3">
-                      <label className="form-label fw-semibold">
-                        Username
-                      </label>
-                      <input
-                        type="text"
-                        className="form-control form-control-lg"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        required
-                      />
-                    </div>
+          <input
+            type="password"
+            className="form-control mb-3"
+            placeholder="Enter Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
-                    <div className="mb-4">
-                      <label className="form-label fw-semibold">
-                        Password
-                      </label>
-                      <input
-                        type="password"
-                        className="form-control form-control-lg"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                      />
-                    </div>
+          <button
+            className="btn btn-success w-100"
+            disabled={loading}
+            style={{
+              transition: "0.3s",
+            }}
+            onMouseOver={(e) =>
+              (e.target.style.transform = "scale(1.03)")
+            }
+            onMouseOut={(e) =>
+              (e.target.style.transform = "scale(1)")
+            }
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
+        </form>
 
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="btn btn-lg w-100"
-                      style={{
-                        background:
-                          "linear-gradient(135deg, #4ade80, #22c55e)",
-                        color: "white",
-                      }}
-                    >
-                      {loading ? "Logging in..." : "Login"}
-                    </button>
-                  </form>
+        {/* <div className="text-center mt-3">
+          <small className="text-muted">
+            Demo Password: <b>123</b>
+          </small>
+        </div> */}
 
-                  <hr className="my-4" />
-
-                  <p className="text-center mb-0">
-                    Don’t have an account?{" "}
-                    <Link
-                      to="/signup"
-                      className="fw-semibold"
-                      style={{ color: "#22c55e" }}
-                    >
-                      Sign up here
-                    </Link>
-                  </p>
-                </div>
-              </div>
-
-              <p className="text-center text-white mt-4 small">
-                © 2026 Bloom Haven. All rights reserved.
-              </p>
-            </div>
-          </div>
-        </div>
+        <p className="text-center mt-3 mb-0">
+          Don’t have an account? <Link to="/signup">Signup</Link>
+        </p>
       </div>
     </div>
   );

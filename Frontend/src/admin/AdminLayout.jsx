@@ -8,7 +8,7 @@ const AdminLayout = () => {
     <div className="d-flex" style={{ minHeight: "100vh" }}>
       {/* Sidebar */}
       <aside className="p-3 text-white shadow" style={{ width: "240px", background: "#233F26" }}>
-        <h4 className="mb-4 border-bottom pb-2 text-center">Salon Admin</h4>
+        <h4 className="mb-4 border-bottom pb-2 text-center">Admin</h4>
         <nav className="nav flex-column">
           <NavLink to="/admin" end className="nav-link text-white mb-2">📊 Dashboard</NavLink>
           <NavLink to="/admin/staff" className="nav-link text-white mb-2">👨‍🏫 Manage Staff</NavLink>

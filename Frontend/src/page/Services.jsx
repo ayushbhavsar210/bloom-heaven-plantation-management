@@ -10,261 +10,120 @@ const Service = () => {
     return () => clearTimeout(timer);
   }, []);
 
+  const services = [
+    {
+      title: "Residential Gardening",
+      desc: "Complete home garden solutions including lawn care, plant maintenance and seasonal plantation.",
+      icon: "fa-home",
+      img: "/img/service-1.jpg",
+    },
+    {
+      title: "Landscaping",
+      desc: "Creative landscape design and execution for villas, societies and open spaces.",
+      icon: "fa-tree",
+      img: "/img/service-2.jpg",
+    },
+    {
+      title: "Resort Gardening",
+      desc: "Premium gardening services to enhance beauty and guest experience in resorts and hotels.",
+      icon: "fa-hotel",
+      img: "/img/service-3.jpg",
+    },
+    {
+      title: "Commercial Complex Gardening",
+      desc: "Professional green maintenance for malls, complexes and business parks.",
+      icon: "fa-building",
+      img: "/img/service-4.jpg",
+    },
+    {
+      title: "Office Gardening",
+      desc: "Indoor & outdoor office plant solutions to create a healthy and positive workspace.",
+      icon: "fa-briefcase",
+      img: "/img/service-5.jpg",
+    },
+  ];
+
   return (
     <>
       {/* Spinner */}
       {loading && (
-        <div className="bg-white fixed inset-0 flex items-center justify-center z-[9999]">
-          <div
-            className="spinner-border text-primary"
-            style={{ width: "3rem", height: "3rem" }}
-          />
+        <div className="bg-white position-fixed top-0 start-0 w-100 vh-100 d-flex align-items-center justify-content-center" style={{ zIndex: 9999 }}>
+          <div className="spinner-border text-success" style={{ width: "3rem", height: "3rem" }} />
         </div>
       )}
 
       {/* Topbar */}
-      <div
-        className="container-fluid text-light px-0 py-2"
-        style={{ backgroundColor: "#233F26" }}
-      >
+      <div className="container-fluid text-light px-0 py-2" style={{ backgroundColor: "#233F26" }}>
         <div className="row gx-0 d-none d-lg-flex">
           <div className="col-lg-7 px-5 text-start">
-            <span className="me-4 fs-5">
-              <i className="fa fa-phone-alt me-2"></i>+91 7041054335
-            </span>
-            <span className="fs-5">
-              <i className="far fa-envelope me-2"></i>info@garden.com
-            </span>
-          </div>
-          <div className="col-lg-5 px-5 fs-5 text-end">
-            Follow Us:
-            <a className="btn btn-link text-light">
-              <i className="fab fs-5 fa-facebook-f"></i>
-            </a>
-            <a className="btn btn-link text-light">
-              <i className="fab fs-5 fa-twitter"></i>
-            </a>
-            <a className="btn btn-link text-light">
-              <i className="fab fs-5 fa-instagram"></i>
-            </a>
+            <span className="me-4 fs-5"><i className="fa fa-phone-alt me-2"></i>+91 7041054335</span>
+            <span className="fs-5"><i className="far fa-envelope me-2"></i>info@garden.com</span>
           </div>
         </div>
       </div>
 
-
       {/* Navbar */}
-            <nav className="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
-              <Link
-                to="/"
-                className="navbar-brand d-flex align-items-center px-4 px-lg-5"
-              >
-                <img src="/img/bloom.JPG" alt="Logo" style={{ height: "60px" }} />
-                <h1 className="m-0 ms-2">Bloom Haven</h1>
-              </Link>
-      
-              <button
-                className="navbar-toggler me-4"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarCollapse"
-              >
-                <span className="navbar-toggler-icon"></span>
-              </button>
-      
-              <div className="collapse navbar-collapse" id="navbarCollapse">
-                <div className="navbar-nav ms-auto p-4 p-lg-0">
-                  <Link to="/" className="nav-item nav-link active">Home</Link>
-                  <Link to="/about" className="nav-item nav-link">About</Link>
-                  <Link to="/services" className="nav-item nav-link">Services</Link>
-                  <Link to="/contact" className="nav-item nav-link">Contact</Link>
-                  <Link to="/project" className="nav-item nav-link">Project</Link>
-                  <Link to="/login" className="nav-item nav-link">Login</Link>
-                </div>
-                
-                <Link
-                  to="/contact"
-                  className="btn btn-success py-3 px-lg-3 rounded-0 d-none d-lg-block"
-                >
-                  Get A Quote <i className="fa fa-arrow-right ms-3"></i>
-                </Link>
-              </div>
-            </nav>
+      <nav className="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
+        <Link to="/" className="navbar-brand d-flex align-items-center px-4 px-lg-5">
+          <img src="/img/bloom.JPG" alt="Logo" style={{ height: "60px" }} />
+          <h1 className="m-0 ms-2">Bloom Haven</h1>
+        </Link>
+      </nav>
+
       {/* Page Header */}
       <div
-        className="container-fluid py-1 mb-5"
+        className="container-fluid py-5 mb-5"
         style={{
           background:
-            "linear-gradient(rgba(15,66,41,.6), rgba(15,66,41,.6)), url('/img/carousel1.jpg') center/cover no-repeat",
+            "linear-gradient(rgba(15,66,41,.7), rgba(15,66,41,.7)), url('/img/carousel1.jpg') center/cover no-repeat",
         }}
       >
         <div className="container text-center py-5">
-          <h1 className="display-3 text-white">Services</h1>
+          <h1 className="display-3 text-white">Our Services</h1>
+          <p className="text-white fs-5 mt-3">Professional Gardening & Landscaping Solutions</p>
         </div>
       </div>
 
-      {/* Service Section */}
+      {/* Services Section */}
       <div className="container-xxl py-5">
         <div className="container">
-          <div className="text-center mx-auto mb-5" style={{ maxWidth: "500px" }}>
-            <p className="fs-5 fw-bold text-primary">Our Services</p>
-            <h1 className="display-5">Services That We Offer For You</h1>
-          </div>
-          {/* (Your service cards remain unchanged) */}
-          
-        </div>
-      </div>
-
-      {/* Packages Start */}
-      <div className="container-xxl py-5">
-        <div className="container">
-
           <div className="text-center mx-auto mb-5" style={{ maxWidth: "600px" }}>
-            <h2 style={{ color: "#2e7d32" }}>Our Garden Packages</h2>
-            <p className="text-muted">
-              Choose the perfect garden care plan for a greener and healthier space.
-            </p>
+            <p className="fs-5 fw-bold text-success">What We Do</p>
+            <h1 className="display-5">Gardening Services We Provide</h1>
           </div>
 
-          <div className="row g-4 justify-content-center">
-
-            {/* Starter */}
-            <div className="col-lg-4 col-md-6">
-              <div className="p-4 h-100 text-center bg-white rounded shadow">
-                <h5>Starter Garden</h5>
-                <h2 className="text-success">₹1,999</h2>
-                <ul className="list-unstyled text-start">
-                  <li>✔ Monthly maintenance</li>
-                  <li>✔ Lawn cleaning</li>
-                  <li>✔ Watering</li>
-                  <li>✔ Pruning</li>
-                </ul>
-                <Link to="/login" className="btn btn-outline-success w-100">
-                  Get Started
-                </Link>
-              </div>
-            </div>
-
-            {/* Popular */}
-            <div className="col-lg-4 col-md-6">
-              <div className="p-4 h-100 text-center bg-white rounded shadow border border-success">
-                <span className="badge bg-success mb-2">MOST POPULAR</span>
-                <h5>Healthy Garden</h5>
-                <h2 className="text-success">₹3,999</h2>
-                <ul className="list-unstyled text-start">
-                  <li>✔ Advanced pruning</li>
-                  <li>✔ Lawn mowing</li>
-                  <li>✔ Fertilization</li>
-                  <li>✔ Pest control</li>
-                  <li>✔ Bi-weekly visit</li>
-                  <li>✔ Phone & Email support</li>
-                </ul>
-                <Link to="/login" className="btn btn-success w-100">
-                  Get Started
-                </Link>
-              </div>
-            </div>
-
-            {/* Premium */}
-            <div className="col-lg-4 col-md-6">
-              <div className="p-4 h-100 text-center bg-white rounded shadow">
-                <h5>Premium Garden</h5>
-                <h2 className="text-success">₹6,999</h2>
-                <ul className="list-unstyled text-start">
-              <li>✔ Landscape design</li>
-              <li>✔ Soil testing</li>
-              <li>✔ Seasonal plantation</li>
-              <li>✔ Weekly visit</li>
-              <li>✔ Priority support</li>
-              <li>✔ Dedicated gardener</li>
-
-                </ul>
-                <Link to="/login" className="btn btn-outline-success w-100">
-                  Get Started
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-      {/* Packages End */}
-
-      {/* Footer (commented correctly) */}
-      {/*
-      <div className="container-fluid bg-dark text-light footer pt-5 mt-5">
-        Footer content
-      </div>
-      */}
-      {/* --- RESTORED FOOTER START --- */}
-      <div className="container-fluid bg-dark text-light footer mt-5 py-5 wow fadeIn" data-wow-delay="0.1s">
-        <div className="container py-5">
-            <div className="row g-5">
-                <div className="col-lg-3 col-md-6">
-                    <h4 className="text-white mb-4">Our Office</h4>
-                    <p className="mb-2"><i className="fa fa-map-marker-alt me-3"></i>123 Street, New York, USA</p>
-                    <p className="mb-2"><i className="fa fa-phone-alt me-2"></i>+012 345 67890</p>
-                    <p className="mb-2"><i className="fa fa-envelope me-3"></i>info@example.com</p>
-                    <div className="d-flex pt-2">
-                        <a className="btn btn-square btn-outline-light rounded-circle me-2" href=""><i className="fab fa-twitter"></i></a>
-                        <a className="btn btn-square btn-outline-light rounded-circle me-2" href=""><i className="fab fa-facebook-f"></i></a>
-                        <a className="btn btn-square btn-outline-light rounded-circle me-2" href=""><i className="fab fa-youtube"></i></a>
-                        <a className="btn btn-square btn-outline-light rounded-circle me-2" href=""><i className="fab fa-linkedin-in"></i></a>
+          <div className="row g-4">
+            {services.map((service, index) => (
+              <div className="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay={`${index * 0.1}s`} key={index}>
+                <div className="service-item rounded overflow-hidden shadow-sm h-100">
+                  <img className="img-fluid w-100" src={service.img} alt={service.title} />
+                  <div className="p-4 text-center">
+                    <div className="service-icon mb-3">
+                      <i className={`fa ${service.icon} fa-3x text-success`}></i>
                     </div>
+                    <h4 className="fw-bold mb-3">{service.title}</h4>
+                    <p className="mb-4">{service.desc}</p>
+                    <Link to="/contact" className="btn btn-success px-4 py-2">
+                      Get Quote
+                    </Link>
+                  </div>
                 </div>
-                <div className="col-lg-3 col-md-6">
-                    <h4 className="text-white mb-4">Services</h4>
-                    <a className="btn btn-link" href="">Landscaping</a>
-                    <a className="btn btn-link" href="">Pruning plants</a>
-                    <a className="btn btn-link" href="">Urban Gardening</a>
-                    <a className="btn btn-link" href="">Garden Maintenance</a>
-                    <a className="btn btn-link" href="">Green Technology</a>
-                </div>
-                <div className="col-lg-3 col-md-6">
-                    <h4 className="text-white mb-4">Quick Links</h4>
-                    <a className="btn btn-link" href="">About Us</a>
-                    <a className="btn btn-link" href="">Contact Us</a>
-                    <a className="btn btn-link" href="">Our Services</a>
-                    <a className="btn btn-link" href="">Terms & Condition</a>
-                    <a className="btn btn-link" href="">Support</a>
-                </div>
-                <div className="col-lg-3 col-md-6">
-                    <h4 className="text-white mb-4">Newsletter</h4>
-                    <p>Dolor amet sit justo amet elitr clita ipsum elitr est.</p>
-                    <div className="position-relative w-100">
-                        <input className="form-control bg-light border-light w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email" />
-                        <button type="button" className="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-      </div>
-      {/* --- RESTORED FOOTER END --- */}
-
-      {/* Copyright */}
-      <div className="container-fluid copyright py-4">
-        <div className="container">
-          <div className="row">
-            <div className="col-md-6 text-center text-md-start mb-3 mb-md-0">
-              {"© 2026 Bloom Haven, All Rights Reserved."}
-            </div>
-            <div className="col-md-6 text-center text-md-end">
-              Designed By{" Dhwani Panchal "}
-            </div>
+              </div>
+            ))}
           </div>
+
         </div>
       </div>
 
       {/* Back to Top */}
-      <button 
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="btn btn-lg btn-success btn-lg-square rounded-circle shadow"
-        style={{ position: "fixed", right: "30px", bottom: "30px", zIndex: 99, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+      <button
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className="btn btn-lg btn-success rounded-circle"
+        style={{ position: "fixed", right: "30px", bottom: "30px", zIndex: 99 }}
       >
         <i className="fa fa-arrow-up"></i>
       </button>
-
-    
     </>
-
   );
 };
 

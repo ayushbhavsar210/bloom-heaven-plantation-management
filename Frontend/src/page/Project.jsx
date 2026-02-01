@@ -67,6 +67,7 @@ const Project = () => {
                             <Link to="/" className="nav-item nav-link active">Home</Link>
                             <Link to="/about" className="nav-item nav-link">About</Link>
                             <Link to="/services" className="nav-item nav-link">Services</Link>
+                            <Link to="/packages" className="nav-item nav-link">Packages</Link>
                             <Link to="/contact" className="nav-item nav-link">Contact</Link>
                             <Link to="/project" className="nav-item nav-link">Project</Link>
                             <Link to="/login" className="nav-item nav-link">Login</Link>

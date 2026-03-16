@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
+import Topbar from "../components/Topbar";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import { Link } from "react-router-dom";
 
 
 const About = () => {
+  
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -22,71 +26,13 @@ const About = () => {
   }
 
   return (
-    /* MAIN WRAPPER: 
-       - "container-fluid" makes the width 100%.
-       - "px-0" removes side padding so sections touch the screen edges.
-       - "overflow-hidden" prevents horizontal scrollbars.
-    */
+    
+  
     <div className="container-fluid px-0 overflow-hidden">
+       <Topbar />
+      <Navbar />
       
-      {/* Topbar */}
-      <div
-  className="container-fluid text-light px-0 py-2"
-  style={{ backgroundColor: "#233F26" }}>
-        <div className="row gx-0 d-none d-lg-flex">
-          <div className="col-lg-7 px-5 text-start">
-            <span className="me-4 fs-5">
-  <i className="fa fa-phone-alt me-2"></i>+91 7041054335
-</span>
-<span className="fs-5">
-  <i className="far fa-envelope me-2"></i>info@garden.com
-</span>
-          </div>
-          <div className="col-lg-5 px-5 fs-5 text-end">
-            Follow Us:
-            <a className="btn btn-link text-light"><i className="fab fs-5 fa-facebook-f"></i></a>
-            <a className="btn btn-link text-light"><i className="fab fs-5 fa-twitter"></i></a>
-            <a className="btn btn-link text-light"><i className="fab fs-5 fa-instagram"></i></a>
-          </div>
-        </div>
-      </div>
-
-      {/* --- Navbar Start (Full Width) --- */}
-     {/* Navbar */}
-      <nav className="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
-        <Link to="/" className="navbar-brand d-flex align-items-center px-4 px-lg-5">
-          <img src="/img/bloom.JPG" alt="Logo" style={{ height: "60px" }} />
-          <h1 className="m-0 ms-2">Bloom Haven</h1>
-        </Link>
-
-        <button
-          className="navbar-toggler me-4"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarCollapse"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
-
-        <div className="collapse navbar-collapse" id="navbarCollapse">
-          <div className="navbar-nav ms-auto p-4 p-lg-0">
-                            <Link to="/" className="nav-item nav-link active">Home</Link>
-                            <Link to="/about" className="nav-item nav-link">About</Link>
-                            <Link to="/services" className="nav-item nav-link">Services</Link>
-                            <Link to="/packages" className="nav-item nav-link">Packages</Link>
-                            <Link to="/contact" className="nav-item nav-link">Contact</Link>
-                            <Link to="/project" className="nav-item nav-link">Project</Link>
-                            <Link to="/login" className="nav-item nav-link">Login</Link>
-                          </div>
-          <Link
-  to="/contact"
-  className="btn btn-success py-4 px-lg-4 rounded-0 d-none d-lg-block"
->
-  Get A Quote <i className="fa fa-arrow-right ms-3"></i>
-</Link>
-
-        </div>
-      </nav>
-
+      
       {/* --- Page Header Start (Full Width Background) --- */}
       <div 
         className="container-fluid page-header py-5 mb-5 wow fadeIn" 
@@ -177,23 +123,24 @@ background: "linear-gradient(rgba(15, 66, 41, .6), rgba(15, 66, 41, .6)), url('i
             <div className="row g-4">
                 <div className="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
                     <div className="team-item rounded">
-                        <img className="img-fluid" src="img/gardener-1.png" alt="" />
+                        <img className="img-fluid" src="img/gardener-5.png" alt="" />
                         <div className="team-text">
-                            <h4 className="mb-0">Doris Jordan</h4>
+                            <h4 className="mb-0">Mahi</h4>
                             <p className="text-success">Landscape Designer</p>
                             <div className="team-social d-flex">
                                 <a className="btn btn-square rounded-circle me-2" href=""><i className="fab fa-facebook-f"></i></a>
                                 <a className="btn btn-square rounded-circle me-2" href=""><i className="fab fa-twitter"></i></a>
                                 <a className="btn btn-square rounded-circle me-2" href=""><i className="fab fa-instagram"></i></a>
+                        
                             </div>
                         </div>
                     </div>
                 </div>
                 <div className="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
                     <div className="team-item rounded">
-                        <img className="img-fluid" src="img/gardener-2.png" alt="" />
+                        <img className="img-fluid" src="img/gardener-6.png" alt="" />
                         <div className="team-text">
-                            <h4 className="mb-0">Diana Wagner</h4>
+                            <h4 className="mb-0">Riya</h4>
                             <p className="text-success">Garden Designer</p>
                             <div className="team-social d-flex">
                                 <a className="btn btn-square rounded-circle me-2" href=""><i className="fab fa-facebook-f"></i></a>
@@ -205,10 +152,10 @@ background: "linear-gradient(rgba(15, 66, 41, .6), rgba(15, 66, 41, .6)), url('i
                 </div>
                 <div className="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
                     <div className="team-item rounded">
-                        <img className="img-fluid" src="img/gardener-3.png" alt="" />
+                        <img className="img-fluid" src="img/gardener-7.png" alt="" />
                         <div className="team-text">
-                            <h4 className="mb-0">Johnny Ramirez</h4>
-                            <p className="text-success">Senior Gardener</p>
+                            <h4 className="mb-0">Priya</h4>
+                            <p className="text-success">Supervisor</p>
                             <div className="team-social d-flex">
                                 <a className="btn btn-square rounded-circle me-2" href=""><i className="fab fa-facebook-f"></i></a>
                                 <a className="btn btn-square rounded-circle me-2" href=""><i className="fab fa-twitter"></i></a>
@@ -221,148 +168,7 @@ background: "linear-gradient(rgba(15, 66, 41, .6), rgba(15, 66, 41, .6)), url('i
         </div>
     </div>
     {/* Team End */}
-
-
-      {/* Footer Start */}
-      <div className="container-fluid bg-dark text-light footer mt-5 py-5">
-        <div className="container py-5">
-          <div className="row g-5">
-            <div className="col-lg-3 col-md-6">
-              <h4 className="text-white mb-4">Our Office</h4>
-              <p className="mb-2">
-                <i className="fa fa-map-marker-alt me-3"></i>
-                123 Street, Av Road, Anand
-              </p>
-              <p className="mb-2">
-                <i className="fa fa-phone-alt me-3"></i>
-                +91 7041054335
-              </p>
-              <p className="mb-2">
-                <i className="fa fa-envelope me-3"></i>
-                info@garden.com
-              </p>
-
-              <div className="d-flex pt-2">
-                <a
-                  className="btn btn-square btn-outline-light rounded-circle me-2"
-                  href="#"
-                >
-                  <i className="fab fa-twitter"></i>
-                </a>
-                <a
-                  className="btn btn-square btn-outline-light rounded-circle me-2"
-                  href="#"
-                >
-                  <i className="fab fa-facebook-f"></i>
-                </a>
-                <a
-                  className="btn btn-square btn-outline-light rounded-circle me-2"
-                  href="#"
-                >
-                  <i className="fab fa-youtube"></i>
-                </a>
-                <a
-                  className="btn btn-square btn-outline-light rounded-circle me-2"
-                  href="#"
-                >
-                  <i className="fab fa-linkedin-in"></i>
-                </a>
-              </div>
-            </div>
-
-            <div className="col-lg-3 col-md-6">
-              <h4 className="text-white mb-4">Services</h4>
-              <a className="btn btn-link" href="#">
-                Landscaping
-              </a>
-              <a className="btn btn-link" href="#">
-                Pruning plants
-              </a>
-              <a className="btn btn-link" href="#">
-                Urban Gardening
-              </a>
-              <a className="btn btn-link" href="#">
-                Garden Maintenance
-              </a>
-              <a className="btn btn-link" href="#">
-                Green Technology
-              </a>
-            </div>
-
-            <div className="col-lg-3 col-md-6">
-              <h4 className="text-white mb-4">Quick Links</h4>
-              <a className="btn btn-link" href="about">
-                About Us
-              </a>
-              <a className="btn btn-link" href="contact">
-                Contact Us
-              </a>
-              <a className="btn btn-link" href="services">
-                Our Services
-              </a>
-              <a className="btn btn-link" href="terms">
-                Terms & Condition
-              </a>
-              <a className="btn btn-link" href="support">
-                Support
-              </a>
-            </div>
-
-            <div className="col-lg-3 col-md-6">
-              <h4 className="text-white mb-4">Newsletter</h4>
-              <p>
-                Get the latest updates, offers, and gardening tips delivered to
-                your inbox.
-              </p>
-              <div className="position-relative w-100">
-                <input
-                  className="form-control bg-light border-light w-100 py-3 ps-4 pe-5"
-                  type="email"
-                  placeholder="Your email"
-                />
-                <button
-                  type="button"
-                  className="btn btn-success py-2 position-absolute top-0 end-0 mt-2 me-2"
-                >
-                  SignUp
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      {/* Footer End */}
-
-      {/* Copyright */}
-      <div className="container-fluid copyright py-4">
-        <div className="container">
-          <div className="row">
-            <div className="col-md-6 text-center text-md-start mb-3 mb-md-0">
-              {"© 2026 Bloom Haven, All Rights Reserved."}
-            </div>
-
-            <div className="col-md-6 text-center text-md-end">
-              Designed By{" Dhwani Panchal "}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Back to Top */}
-      <a
-        href="#"
-        className="btn btn-lg btn-success btn-lg-square rounded-circle back-to-top"
-        style={{
-          position: "fixed",
-          right: "30px",
-          bottom: "30px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <i className="fa fa-arrow-up"></i>
-      </a>
+             <Footer />
     </div>
   );
 };

@@ -1,87 +1,272 @@
-import { Link } from "react-router-dom";
+import React from "react";
+import { NavLink, Link } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext";
 
-const Navbar = () => {
+function Navbar() {
+  const { currentUser, logout } = useAuth();
+
+  const linkBase = {
+    position: "relative",
+    fontSize: "16px",
+    fontWeight: "600",
+    padding: "6px 10px",
+    color: "#0f5132",
+    textDecoration: "none",
+    transition: "0.3s"
+  };
+
+  const activeLink = {
+    color: "#348E38",
+    borderBottom: "3px solid #348E38",
+    paddingBottom: "6px"
+  };
+
   return (
-    <nav className="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
-      <Link
-        to="/"
-        className="navbar-brand d-flex align-items-center px-4 px-lg-5"
-      >
-        <img src="/img/bloom.JPG" alt="Logo" style={{ height: "60px" }} />
-        <h1 className="m-0 ms-2">Bloom Haven</h1>
-      </Link>
+    <nav
+      className="navbar navbar-expand-lg sticky-top shadow-sm"
+      style={{
+        backgroundColor: "#ffffff",
+        padding: "15px 0",
+        borderBottom: "1px solid #e5e5e5"
+      }}
+    >
+      <div className="container-fluid">
 
-      <button
-        className="navbar-toggler me-4"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navbarCollapse"
-      >
-        <span className="navbar-toggler-icon"></span>
-      </button>
-
-      <div className="collapse navbar-collapse" id="navbarCollapse">
-        <div className="navbar-nav ms-auto p-4 p-lg-0">
-          <Link to="/" className="nav-item nav-link active">
-            Home
-          </Link>
-
-          <Link to="/about" className="nav-item nav-link">
-            About
-          </Link>
-
-          <Link to="/services" className="nav-item nav-link">
-            Services
-          </Link>
-
-          <Link to="/project" className="nav-item nav-link">
-            Projects
-          </Link>
-
-          {/* ✅ PAGES DROPDOWN */}
-          <div className="nav-item dropdown">
-            <span
-              className="nav-link dropdown-toggle"
-              role="button"
-              data-bs-toggle="dropdown"
-            >
-              Pages
-            </span>
-
-            <div className="dropdown-menu bg-light border-0 m-0">
-              <Link to="/features" className="dropdown-item">
-                Features
-              </Link>
-              <Link to="/quote" className="dropdown-item">
-                Free Quote
-              </Link>
-              <Link to="/team" className="dropdown-item">
-                Our Team
-              </Link>
-              <Link to="/testimonial" className="dropdown-item">
-                Testimonial
-              </Link>
-              <Link to="/404" className="dropdown-item">
-                404 Page
-              </Link>
-            </div>
-          </div>
-
-          <Link to="/contact" className="nav-item nav-link">
-            Contact
-          </Link>
-        </div>
-
+        {/* LOGO */}
         <Link
-  to="/contact"
-  className="btn btn-success py-4 px-lg-4 rounded-0 d-none d-lg-block"
->
-  Get A Quote <i className="fa fa-arrow-right ms-3"></i>
-</Link>
+          to="/"
+          className="navbar-brand d-flex align-items-center px-4"
+          style={{ textDecoration: "none" }}
+        >
+          <img
+            src="/img/bloom.JPG"
+            alt="Logo"
+            style={{ height: "55px", borderRadius: "4px" }}
+          />
 
+          <h1
+            className="m-0 ms-2"
+            style={{
+              fontSize: "28px",
+              fontWeight: "bold",
+              color: "#0f5132",
+              letterSpacing: "1px"
+            }}
+          >
+            Bloom Heaven
+          </h1>
+        </Link>
+
+        {/* MOBILE MENU BUTTON */}
+        <button
+          className="navbar-toggler me-3"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse"
+          style={{ borderColor: "#0f5132" }}
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+
+        <div className="collapse navbar-collapse" id="navbarCollapse">
+
+          <div
+            className="navbar-nav ms-auto align-items-lg-center"
+            style={{ gap: "8px", paddingRight: "25px" }}
+          >
+
+            <NavLink
+              to="/"
+              end
+              style={({ isActive }) =>
+                isActive ? { ...linkBase, ...activeLink } : linkBase
+              }
+            >
+              Home
+            </NavLink>
+
+            <NavLink
+              to="/about"
+              style={({ isActive }) =>
+                isActive ? { ...linkBase, ...activeLink } : linkBase
+              }
+            >
+              About
+            </NavLink>
+
+            <NavLink
+              to="/services"
+              style={({ isActive }) =>
+                isActive ? { ...linkBase, ...activeLink } : linkBase
+              }
+            >
+              Services
+            </NavLink>
+
+            <NavLink
+              to="/packages"
+              style={({ isActive }) =>
+                isActive ? { ...linkBase, ...activeLink } : linkBase
+              }
+            >
+              Packages
+            </NavLink>
+
+            <NavLink
+              to="/plantation"
+              style={({ isActive }) =>
+                isActive ? { ...linkBase, ...activeLink } : linkBase
+              }
+            >
+              Plantation
+            </NavLink>
+
+            {/* PORTFOLIO DROPDOWN */}
+            <div className="nav-item dropdown">
+
+              <span
+                className="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                style={{
+                  fontSize: "16px",
+                  fontWeight: "600",
+                  color: "#0f5132",
+                  cursor: "pointer",
+                  padding: "10px 10px",
+                }}
+              >
+                Portfolio
+              </span>
+
+              <div
+                className="dropdown-menu shadow border-0"
+                style={{
+                  minWidth: "250px",
+                  borderRadius: "8px",
+                  marginTop: "10px"
+                }}
+              >
+                <h6
+                  className="dropdown-header"
+                  style={{ color: "#0f5132", fontWeight: "bold" }}
+                >
+                  Gallery
+                </h6>
+
+                <Link className="dropdown-item" to="/gallery/rooftop">
+                  Rooftop Garden
+                </Link>
+
+                <Link className="dropdown-item" to="/gallery/restaurant">
+                  Restaurant Garden
+                </Link>
+
+                <Link className="dropdown-item" to="/gallery/home">
+                  Home Garden
+                </Link>
+
+                <Link className="dropdown-item" to="/gallery/industrial">
+                  Industrial Gardens
+                </Link>
+
+                <div className="dropdown-divider"></div>
+
+                <h6
+                  className="dropdown-header"
+                  style={{ color: "#0f5132", fontWeight: "bold" }}
+                >
+                  Projects
+                </h6>
+
+                <Link className="dropdown-item" to="/projects/landscaping">
+                  Landscaping
+                </Link>
+
+                <Link className="dropdown-item" to="/projects/vertical-wall">
+                  Vertical Wall
+                </Link>
+
+                <Link className="dropdown-item" to="/projects/balcony-makeover">
+                  Balcony Makeover
+                </Link>
+
+                <Link className="dropdown-item" to="/projects/lawn-development">
+                  Lawn Development
+                </Link>
+
+              </div>
+            </div>
+
+            <NavLink
+              to="/contact"
+              style={({ isActive }) =>
+                isActive ? { ...linkBase, ...activeLink } : linkBase
+              }
+            >
+              Contact
+            </NavLink>
+
+            {/* AUTH SECTION */}
+
+            {currentUser ? (
+
+              <div className="d-flex align-items-center ms-lg-3">
+
+                <Link
+                  to="/user"
+                  style={{
+                    marginRight: "15px",
+                    textDecoration: "none",
+                    color: "#0f5132",
+                    fontWeight: "600"
+                  }}
+                >
+                  👤 {currentUser.name}
+                </Link>
+
+                <button
+                  onClick={logout}
+                  style={{
+                    borderRadius: "4px",
+                    padding: "10px 20px",
+                    backgroundColor: "#0f5132",
+                    color: "#ffffff",
+                    fontWeight: "bold",
+                    border: "none"
+                  }}
+                >
+                  Logout
+                </button>
+
+              </div>
+
+            ) : (
+
+              <Link
+                to="/login"
+                style={{
+                  backgroundColor: "#0f5132",
+                  border: "none",
+                  color: "#ffffff",
+                  padding: "12px 25px",
+                  borderRadius: "4px",
+                  fontWeight: "bold",
+                  marginLeft: "20px",
+                  textDecoration: "none",
+                  display: "flex",
+                  alignItems: "center"
+                }}
+              >
+                Login <i className="fa fa-arrow-right ms-2"></i>
+              </Link>
+
+            )}
+
+          </div>
+        </div>
       </div>
     </nav>
   );
-};
+}
 
 export default Navbar;

@@ -1,0 +1,876 @@
+/* =========================================================
+   Admin.css (Attractive + Sidebar Always Visible + No Clash)
+   Works with your current JSX classNames:
+   .salonAdmin, .sidebar, .mainArea, .topBar, .contentArea ...
+   ========================================================= */
+
+/* Reset (kept safe—no global body styling that breaks other pages) */
+.salonAdmin,
+.salonAdmin * {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   THEME VARIABLES
+   ========================================================= */
+.salonAdmin {
+  /* layout */
+  --sidebar-w: 270px;
+
+  /* light theme */
+  --bg-body: #f3f7f4;
+  --bg-main: radial-gradient(1200px 700px at 0% 0%, #e6f6ec 0%, #f7fbf8 45%, #f3f7f4 100%);
+  --bg-surface: rgba(255, 255, 255, 0.92);
+  --bg-surface-strong: #ffffff;
+  --bg-soft: rgba(10, 60, 35, 0.05);
+
+  --border: rgba(12, 60, 35, 0.12);
+  --border-strong: rgba(12, 60, 35, 0.18);
+
+  --text: #15231c;
+  --muted: rgba(21, 35, 28, 0.64);
+
+  --accent: #22c55e;
+  --accent-2: #16a34a;
+  --accent-3: #0ea5e9;
+  --accent-grad: linear-gradient(135deg, #16a34a 0%, #22c55e 55%, #0ea5e9 120%);
+
+  --danger: #ef4444;
+  --warning: #f59e0b;
+
+  --shadow-lg: 0 20px 55px rgba(2, 12, 7, 0.14);
+  --shadow-md: 0 12px 30px rgba(2, 12, 7, 0.12);
+  --shadow-sm: 0 8px 18px rgba(2, 12, 7, 0.08);
+
+  --r-lg: 18px;
+  --r-md: 14px;
+  --r-sm: 10px;
+
+  --t: 0.18s ease;
+
+  /* IMPORTANT: grid locks sidebar + main (prevents overlay issues) */
+  height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  overflow: hidden;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg-body);
+}
+
+/* Dark theme overrides */
+.salonAdmin.dark-theme {
+  --bg-body: #040b07;
+  --bg-main: radial-gradient(900px 600px at 0% 0%, rgba(34, 197, 94, 0.12) 0%, rgba(4, 11, 7, 1) 55%, rgba(4, 11, 7, 1) 100%);
+  --bg-surface: rgba(9, 20, 14, 0.82);
+  --bg-surface-strong: #07160f;
+  --bg-soft: rgba(34, 197, 94, 0.08);
+
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text: rgba(245, 255, 250, 0.92);
+  --muted: rgba(245, 255, 250, 0.62);
+
+  --shadow-lg: 0 22px 70px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   SIDEBAR (scoped + forced so other .sidebar CSS can't break it)
+   ========================================================= */
+.salonAdmin > .sidebar {
+  grid-column: 1;
+  height: 100vh;
+  overflow: auto;
+
+  width: var(--sidebar-w) !important;
+  min-width: var(--sidebar-w) !important;
+
+  /* Prevent other CSS from making it fixed/absolute and hiding it */
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+
+  z-index: 10;
+
+  color: #f8fff9;
+  padding: 18px 16px;
+
+  background:
+    radial-gradient(900px 540px at 0% 0%, rgba(34, 197, 94, 0.25) 0%, rgba(7, 31, 17, 0.2) 40%, rgba(7, 31, 17, 0) 60%),
+    linear-gradient(180deg, #062414 0%, #03150c 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* Sidebar scrollbar (nice) */
+.salonAdmin > .sidebar::-webkit-scrollbar {
+  width: 10px;
+}
+.salonAdmin > .sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border: 2px solid rgba(0, 0, 0, 0);
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+/* Brand */
+.salonAdmin .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 16px;
+  margin-bottom: 14px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.salonAdmin .brandIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+
+  display: grid;
+  place-items: center;
+
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+  font-size: 22px;
+}
+
+.salonAdmin .brand h2 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.salonAdmin .brand p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* Menu */
+.salonAdmin .menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 4px;
+  flex: 1;
+}
+
+.salonAdmin .menuItem {
+  width: 100%;
+  border: 0;
+  outline: none;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 12px;
+  border-radius: 14px;
+
+  color: #f5fff7;
+  background: transparent;
+
+  transition: transform var(--t), background var(--t), box-shadow var(--t);
+  text-align: left;
+}
+
+.salonAdmin .menuItem:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(2px);
+}
+
+.salonAdmin .menuItem.active {
+  background: linear-gradient(
+    90deg,
+    rgba(34, 197, 94, 0.22),
+    rgba(255, 255, 255, 0.06)
+  );
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.salonAdmin .menuIcon {
+  width: 28px;
+  text-align: center;
+  font-size: 18px;
+  opacity: 0.95;
+}
+
+.salonAdmin .menuText {
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+
+/* Sidebar footer */
+.salonAdmin .sidebarFooter {
+  padding: 12px 6px 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.salonAdmin .logoutBtn {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffecec;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  font-weight: 650;
+  transition: transform var(--t), background var(--t);
+}
+
+.salonAdmin .logoutBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   MAIN AREA
+   ========================================================= */
+.salonAdmin > .mainArea {
+  grid-column: 2;
+  min-width: 0; /* important */
+  height: 100vh;
+  overflow: auto;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--bg-main);
+}
+
+/* main scrollbar */
+.salonAdmin > .mainArea::-webkit-scrollbar {
+  width: 12px;
+}
+.salonAdmin > .mainArea::-webkit-scrollbar-thumb {
+  background: rgba(21, 35, 28, 0.18);
+  border-radius: 999px;
+  border: 3px solid rgba(0, 0, 0, 0);
+  background-clip: padding-box;
+}
+.salonAdmin.dark-theme > .mainArea::-webkit-scrollbar-thumb {
+  background: rgba(245, 255, 250, 0.16);
+}
+
+/* TopBar */
+.salonAdmin .topBar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.salonAdmin .topBar h1 {
+  margin: 0 0 3px 0;
+  font-size: 22px;
+  letter-spacing: 0.2px;
+}
+
+.salonAdmin .topBar p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.salonAdmin .topActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Content */
+.salonAdmin .contentArea {
+  padding: 22px 28px 34px;
+  min-width: 0;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.salonAdmin .btnPrimary,
+.salonAdmin .btnGhost,
+.salonAdmin .btnDanger,
+.salonAdmin .miniBtn {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform var(--t), box-shadow var(--t), background var(--t),
+    border-color var(--t), color var(--t);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  user-select: none;
+}
+
+.salonAdmin .btnPrimary {
+  padding: 9px 14px;
+  background: var(--accent-grad);
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(34, 197, 94, 0.24);
+}
+.salonAdmin .btnPrimary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 36px rgba(34, 197, 94, 0.32);
+}
+
+.salonAdmin .btnGhost {
+  padding: 9px 14px;
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.salonAdmin .btnGhost:hover {
+  background: var(--bg-soft);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: var(--accent-2);
+  transform: translateY(-1px);
+}
+
+.salonAdmin .btnDanger {
+  padding: 9px 14px;
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: var(--danger);
+}
+.salonAdmin .btnDanger:hover {
+  background: rgba(239, 68, 68, 0.18);
+  transform: translateY(-1px);
+}
+
+.salonAdmin .miniBtn {
+  padding: 5px 10px;
+  font-size: 11.5px;
+  background: rgba(10, 60, 35, 0.06);
+  border-color: var(--border);
+  color: var(--text);
+}
+.salonAdmin.dark-theme .miniBtn {
+  background: rgba(255, 255, 255, 0.06);
+}
+.salonAdmin .miniBtn:hover {
+  background: var(--accent-soft);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: var(--accent-2);
+}
+
+.salonAdmin .miniBtn.success {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.55);
+  color: var(--accent-2);
+}
+.salonAdmin .miniBtn.success:hover {
+  background: rgba(34, 197, 94, 0.18);
+  color: var(--accent-2);
+}
+
+.salonAdmin .miniBtn.danger {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: var(--danger);
+}
+.salonAdmin .miniBtn.danger:hover {
+  background: rgba(239, 68, 68, 0.18);
+}
+
+/* =========================================================
+   INPUTS / FORMS
+   ========================================================= */
+.salonAdmin input,
+.salonAdmin select,
+.salonAdmin textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface-strong);
+  padding: 9px 10px;
+  outline: none;
+
+  transition: box-shadow var(--t), border-color var(--t), transform var(--t);
+}
+
+.salonAdmin textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.salonAdmin input:focus,
+.salonAdmin select:focus,
+.salonAdmin textarea:focus {
+  border-color: rgba(34, 197, 94, 0.65);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.14);
+  transform: translateY(-0.5px);
+}
+
+.salonAdmin input[type="file"] {
+  padding: 7px 10px;
+  background: var(--bg-soft);
+}
+
+/* =========================================================
+   PANELS
+   ========================================================= */
+.salonAdmin .panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  padding: 18px 18px 18px;
+}
+
+.salonAdmin .panelHead {
+  margin-bottom: 14px;
+}
+
+.salonAdmin .panelHead h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.salonAdmin .panelHead p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* =========================================================
+   DASHBOARD STATS
+   ========================================================= */
+.salonAdmin .statGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 18px;
+}
+
+.salonAdmin .statCard {
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+
+  background:
+    radial-gradient(600px 220px at 0% 0%, rgba(34, 197, 94, 0.16) 0%, rgba(255, 255, 255, 0.0) 55%),
+    rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+
+  position: relative;
+  overflow: hidden;
+}
+
+.salonAdmin.dark-theme .statCard {
+  background:
+    radial-gradient(600px 220px at 0% 0%, rgba(34, 197, 94, 0.12) 0%, rgba(255, 255, 255, 0.0) 55%),
+    rgba(9, 20, 14, 0.75);
+}
+
+.salonAdmin .statCard h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.salonAdmin .statCard p {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--accent-2);
+}
+
+.salonAdmin .statSub {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* Wide revenue card */
+.salonAdmin .statCard.wide {
+  grid-column: span 3;
+  background: var(--accent-grad);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 22px 55px rgba(34, 197, 94, 0.26);
+}
+.salonAdmin .statCard.wide h3,
+.salonAdmin .statCard.wide p,
+.salonAdmin .statCard.wide .statSub {
+  color: #fff;
+}
+
+/* =========================================================
+   CHARTS
+   ========================================================= */
+.salonAdmin .chartRow {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 14px;
+  margin: 12px 0 18px;
+}
+
+.salonAdmin .chartCard {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.salonAdmin.dark-theme .chartCard {
+  background: rgba(9, 20, 14, 0.72);
+}
+
+.salonAdmin .chartCard h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+/* =========================================================
+   QUICK ACTIONS
+   ========================================================= */
+.salonAdmin .quickActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* =========================================================
+   FILTERS / FORMS
+   ========================================================= */
+.salonAdmin .filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0 14px;
+}
+
+.salonAdmin .formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 14px;
+
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.70);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+
+.salonAdmin.dark-theme .formGrid {
+  background: rgba(9, 20, 14, 0.65);
+}
+
+.salonAdmin .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.salonAdmin .field label {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.salonAdmin .formButtons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.salonAdmin .package-section {
+  margin-top: 8px;
+}
+
+.salonAdmin .package-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 14px;
+
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.70);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+
+.salonAdmin.dark-theme .package-form {
+  background: rgba(9, 20, 14, 0.65);
+}
+
+/* =========================================================
+   TABLE WRAPPER (CommonTable)
+   ========================================================= */
+.salonAdmin .tableWrap {
+  background: rgba(255, 255, 255, 0.80);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.salonAdmin.dark-theme .tableWrap {
+  background: rgba(9, 20, 14, 0.72);
+}
+
+/* Tables inside */
+.salonAdmin .tableWrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.salonAdmin .tableWrap thead {
+  background: rgba(10, 60, 35, 0.06);
+}
+
+.salonAdmin.dark-theme .tableWrap thead {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.salonAdmin .tableWrap th,
+.salonAdmin .tableWrap td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.salonAdmin .tableWrap th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.salonAdmin .tableWrap tr:hover td {
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.salonAdmin .tableWrap tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   PILLS / STATUS
+   ========================================================= */
+.salonAdmin .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 750;
+  border: 1px solid transparent;
+}
+
+.salonAdmin .pill.active {
+  background: rgba(34, 197, 94, 0.14);
+  color: var(--accent-2);
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+.salonAdmin .pill.inactive {
+  background: rgba(148, 163, 184, 0.18);
+  color: rgba(21, 35, 28, 0.7);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.salonAdmin.dark-theme .pill.inactive {
+  color: rgba(245, 255, 250, 0.72);
+}
+
+.salonAdmin .pill.pending {
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.38);
+}
+
+/* =========================================================
+   REPORTS
+   ========================================================= */
+.salonAdmin .reportBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.70);
+  box-shadow: var(--shadow-sm);
+}
+
+.salonAdmin.dark-theme .reportBox {
+  background: rgba(9, 20, 14, 0.65);
+}
+
+.salonAdmin .reportStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 12px;
+  flex: 1 1 0;
+  min-width: 280px;
+}
+
+.salonAdmin .reportStat {
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 14px;
+  padding: 10px;
+  border: 1px dashed var(--border-strong);
+}
+
+.salonAdmin.dark-theme .reportStat {
+  background: rgba(7, 22, 15, 0.80);
+}
+
+.salonAdmin .reportStat span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.salonAdmin .reportStat b {
+  font-size: 16px;
+}
+
+/* Recharts font */
+.salonAdmin .recharts-wrapper {
+  font-size: 11px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1100px) {
+  .salonAdmin .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .salonAdmin .statCard.wide {
+    grid-column: span 2;
+  }
+  .salonAdmin .chartRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  /* turn into stacked layout: sidebar becomes top nav */
+  .salonAdmin {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .salonAdmin > .sidebar {
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 100% !important;
+    min-width: 100% !important;
+    height: auto;
+
+    position: relative !important;
+    border-right: none;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .salonAdmin .brand {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .salonAdmin .menu {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 6px 2px;
+  }
+
+  .salonAdmin .menuItem {
+    white-space: nowrap;
+  }
+
+  .salonAdmin .sidebarFooter {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+  }
+
+  .salonAdmin > .mainArea {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .salonAdmin .contentArea,
+  .salonAdmin .topBar {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .salonAdmin .reportStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .salonAdmin .topBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .salonAdmin .statGrid {
+    grid-template-columns: 1fr;
+  }
+  .salonAdmin .statCard.wide {
+    grid-column: span 1;
+  }
+
+  .salonAdmin .formGrid,
+  .salonAdmin .package-form {
+    grid-template-columns: 1fr;
+  }
+
+  .salonAdmin .reportStats {
+    grid-template-columns: 1fr;
+  }
+}

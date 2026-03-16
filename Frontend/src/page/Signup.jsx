@@ -1,227 +1,200 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import "bootstrap/dist/css/bootstrap.min.css";
+import { useNavigate, Link } from "react-router-dom";
+import Topbar from "../components/Topbar";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 const Signup = () => {
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
-    username: "",
+    name: "",
     email: "",
-    mobile: "",
-    password: "",
-    confirmPassword: "",
+    phone: "",
+    role: "user",
   });
 
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [generatedOTP, setGeneratedOTP] = useState("");
+  const [enteredOTP, setEnteredOTP] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [message, setMessage] = useState("");
 
-  // 🔹 Handle input change
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // 🔹 Validation
-  const validate = () => {
-    const { username, email, mobile, password, confirmPassword } = form;
+  // OTP Generator
+  const generateOTP = () => {
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    setGeneratedOTP(otp);
+    setOtpSent(true);
 
-    if (!username || !email || !mobile || !password || !confirmPassword) {
-      return "All fields are required";
-    }
-
-    // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return "Enter a valid email address";
-    }
-
-    // Mobile number validation (India – 10 digits)
-    const mobileRegex = /^[6-9]\d{9}$/;
-    if (!mobileRegex.test(mobile)) {
-      return "Enter a valid 10-digit mobile number";
-    }
-
-    // Password strength
-    if (password.length < 6) {
-      return "Password must be at least 6 characters";
-    }
-
-    // Confirm password
-    if (password !== confirmPassword) {
-      return "Passwords do not match";
-    }
-
-    return null;
+    alert("OTP Sent: " + otp);
   };
 
-  // 🔹 Submit
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setError("");
-    setSuccess("");
+  // Generate User ID
+  const generateUserId = (role) => {
+    const prefix = role === "staff" ? "STF" : "USR";
+    const randomNum = Math.floor(1000 + Math.random() * 9000);
+    return prefix + randomNum;
+  };
 
-    const validationError = validate();
-    if (validationError) {
-      setError(validationError);
+  // Generate Password
+  const generatePassword = () => {
+    const chars =
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#";
+    let password = "";
+    for (let i = 0; i < 8; i++) {
+      password += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return password;
+  };
+
+  const handleRegister = (e) => {
+    e.preventDefault();
+
+    if (enteredOTP !== generatedOTP) {
+      setMessage("Invalid OTP");
       return;
     }
 
-    setLoading(true);
+    const userId = generateUserId(form.role);
+    const autoPassword = generatePassword();
 
-    // 🔹 Fake signup (replace with backend API)
-    setTimeout(() => {
-      setLoading(false);
-      setSuccess("Account created successfully 🎉");
+    const newUser = {
+      ...form,
+      userId,
+      password: autoPassword,
+      status: "active",
+    };
 
-      // Redirect to login
-      setTimeout(() => navigate("/login"), 1500);
-    }, 1000);
+    const existingUsers =
+      JSON.parse(localStorage.getItem("greenUsers")) || [];
+
+    existingUsers.push(newUser);
+    localStorage.setItem("greenUsers", JSON.stringify(existingUsers));
+
+    alert(`
+Registration Successful!
+
+User ID: ${userId}
+Password: ${autoPassword}
+
+Please login with your credentials.
+    `);
+
+    navigate("/login");
   };
 
   return (
-    <div
-      style={{
-        backgroundImage:
-          'url("https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1200")',
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        minHeight: "100vh",
-        position: "relative",
-      }}
-    >
-      {/* Overlay */}
+    <>
+      <Topbar />
+      <Navbar />
+
       <div
+        className="d-flex justify-content-center align-items-center"
         style={{
-          position: "absolute",
-          inset: 0,
-          backgroundColor: "rgba(0,0,0,0.5)",
+          backgroundImage:
+            "linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/img/login-bg.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          minHeight: "calc(105vh - 150px)",
+          padding: "40px 0",
         }}
-      ></div>
-
-      <div
-        className="d-flex align-items-center justify-content-center"
-        style={{ minHeight: "100vh", position: "relative", zIndex: 1 }}
       >
-        <div className="col-md-6 col-lg-5">
-          <div className="card shadow-lg border-0">
-            <div className="card-body p-5">
-              <h2
-                className="text-center fw-bold mb-4"
-                style={{ color: "#225635" }}
+        <div
+          className="card p-4 shadow-lg"
+          style={{
+            width: "420px",
+            borderRadius: "15px",
+            backgroundColor: "rgba(255,255,255,0.95)",
+          }}
+        >
+          <h3 className="text-center mb-3 fw-bold">
+            Bloom Heaven Registration
+          </h3>
+
+          <form onSubmit={handleRegister}>
+            <label className="form-label fw-semibold">Full Name</label>
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter Full Name"
+              className="form-control mb-3"
+              onChange={handleChange}
+            />
+
+            <label className="form-label fw-semibold">Email</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter Email"
+              className="form-control mb-3"
+              onChange={handleChange}
+            />
+
+            <label className="form-label fw-semibold">Phone</label>
+            <input
+              type="text"
+              name="phone"
+              placeholder="Enter Phone Number"
+              className="form-control mb-3"
+              onChange={handleChange}
+            />
+
+            <label className="form-label fw-semibold">Select Role</label>
+            <select
+              name="role"
+              className="form-control mb-3"
+              onChange={handleChange}
+            >
+              <option value="user">User</option>
+              <option value="staff">Staff</option>
+            </select>
+
+            {!otpSent ? (
+              <button
+                type="button"
+                className="btn btn-primary w-100 fw-bold py-2"
+                onClick={generateOTP}
               >
-                Create Account
-              </h2>
+                Generate OTP
+              </button>
+            ) : (
+              <>
+                <label className="form-label fw-semibold mt-3">
+                  Enter OTP
+                </label>
+                <input
+                  type="text"
+                  className="form-control mb-3"
+                  placeholder="Enter OTP"
+                  onChange={(e) => setEnteredOTP(e.target.value)}
+                />
 
-              {error && <div className="alert alert-danger">{error}</div>}
-              {success && (
-                <div className="alert alert-success">{success}</div>
-              )}
-
-              <form onSubmit={handleSubmit}>
-                {/* Username */}
-                <div className="mb-3">
-                  <label className="form-label fw-semibold">Username</label>
-                  <input
-                    type="text"
-                    name="username"
-                    className="form-control form-control-lg"
-                    value={form.username}
-                    onChange={handleChange}
-                    placeholder="Your username"
-                  />
-                </div>
-
-                {/* Email */}
-                <div className="mb-3">
-                  <label className="form-label fw-semibold">Email</label>
-                  <input
-                    type="email"
-                    name="email"
-                    className="form-control form-control-lg"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="example@email.com"
-                  />
-                </div>
-
-                {/* Mobile */}
-                <div className="mb-3">
-                  <label className="form-label fw-semibold">
-                    Mobile Number
-                  </label>
-                  <input
-                    type="text"
-                    name="mobile"
-                    className="form-control form-control-lg"
-                    value={form.mobile}
-                    onChange={handleChange}
-                    placeholder="10-digit mobile number"
-                  />
-                </div>
-
-                {/* Password */}
-                <div className="mb-3">
-                  <label className="form-label fw-semibold">Password</label>
-                  <input
-                    type="password"
-                    name="password"
-                    className="form-control form-control-lg"
-                    value={form.password}
-                    onChange={handleChange}
-                    placeholder="Minimum 6 characters"
-                  />
-                </div>
-
-                {/* Confirm Password */}
-                <div className="mb-4">
-                  <label className="form-label fw-semibold">
-                    Confirm Password
-                  </label>
-                  <input
-                    type="password"
-                    name="confirmPassword"
-                    className="form-control form-control-lg"
-                    value={form.confirmPassword}
-                    onChange={handleChange}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="btn btn-lg w-100"
-                  disabled={loading}
-                  style={{
-                    background:
-                      "linear-gradient(135deg, #4ade80, #22c55e)",
-                    color: "white",
-                  }}
-                >
-                  {loading ? "Creating account..." : "Sign Up"}
+                <button className="btn btn-success w-100 fw-bold py-2">
+                  Verify & Register
                 </button>
-              </form>
+              </>
+            )}
+          </form>
 
-              <hr className="my-4" />
+          {message && (
+            <div className="alert alert-danger mt-3">{message}</div>
+          )}
 
-              <p className="text-center mb-0">
-                Already have an account?{" "}
-                <Link
-                  to="/login"
-                  className="fw-semibold"
-                  style={{ color: "#22c55e" }}
-                >
-                  Login here
-                </Link>
-              </p>
-            </div>
-          </div>
-
-          <p className="text-center text-white mt-4 small">
-            © 2026 Bloom Haven. All rights reserved.
+          <p className="text-center mt-3">
+            Already have an account?{" "}
+            <Link to="/login" className="text-success fw-bold">
+              Login
+            </Link>
           </p>
         </div>
       </div>
-    </div>
+
+      <Footer />
+    </>
   );
 };
 

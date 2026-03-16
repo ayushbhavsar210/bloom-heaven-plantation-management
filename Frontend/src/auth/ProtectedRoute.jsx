@@ -3,13 +3,15 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
 const ProtectedRoute = ({ children, role }) => {
-  const auth = useAuth();
+  const { currentUser } = useAuth();
 
-  if (!auth || !auth.user) {
+  // Not logged in
+  if (!currentUser) {
     return <Navigate to="/login" replace />;
   }
 
-  if (role && auth.user.role !== role) {
+  // Role check
+  if (role && currentUser.role !== role) {
     return <Navigate to="/login" replace />;
   }
 

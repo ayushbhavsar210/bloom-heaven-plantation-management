@@ -1,0 +1,50 @@
+.industrial-gallery-container {
+  padding: 70px 10%;
+  background-color: #f3f6f9;
+  text-align: center;
+}
+
+.industrial-title {
+  font-size: 34px;
+  font-weight: 700;
+  color: #1f2d3d;
+  margin-bottom: 10px;
+}
+
+.industrial-subtitle {
+  font-size: 16px;
+  color: #6c757d;
+  margin-bottom: 40px;
+}
+
+/* Grid Layout */
+.industrial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+/* Card Styling */
+.industrial-card {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.industrial-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Hover Effect */
+.industrial-card:hover img {
+  transform: scale(1.1);
+}
+
+.industrial-card:hover {
+  transform: translateY(-6px);
+}

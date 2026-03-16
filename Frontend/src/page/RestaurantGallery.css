@@ -1,0 +1,50 @@
+.restaurant-gallery-container {
+  padding: 70px 10%;
+  background-color: #f4f7f6;
+  text-align: center;
+}
+
+.restaurant-title {
+  font-size: 34px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.restaurant-subtitle {
+  font-size: 16px;
+  color: #6c757d;
+  margin-bottom: 40px;
+}
+
+/* Grid Layout */
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+/* Card Styling */
+.restaurant-card {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.restaurant-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Hover Effect */
+.restaurant-card:hover img {
+  transform: scale(1.1);
+}
+
+.restaurant-card:hover {
+  transform: translateY(-5px);
+}

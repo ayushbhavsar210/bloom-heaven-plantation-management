@@ -140,6 +140,14 @@
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
   font-size: 22px;
+  overflow: hidden;
+}
+
+.salonAdmin .brandLogoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
 }
 
 .salonAdmin .brand h2 {
@@ -624,6 +632,23 @@
   margin-bottom: 16px;
 }
 
+.salonAdmin .package-form.package-form-compact {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 10px;
+  padding: 12px;
+}
+
+.salonAdmin .package-form.package-form-compact input,
+.salonAdmin .package-form.package-form-compact select,
+.salonAdmin .package-form.package-form-compact textarea {
+  font-size: 13px;
+}
+
+.salonAdmin .package-form.package-form-compact textarea {
+  min-height: 74px;
+  resize: vertical;
+}
+
 .salonAdmin.dark-theme .package-form {
   background: rgba(9, 20, 14, 0.65);
 }
@@ -637,7 +662,8 @@
   border-radius: 18px;
   padding: 10px;
   box-shadow: var(--shadow-sm);
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .salonAdmin.dark-theme .tableWrap {
@@ -737,6 +763,78 @@
 
 .salonAdmin.dark-theme .reportBox {
   background: rgba(9, 20, 14, 0.65);
+}
+
+.salonAdmin .monthlyReportsPanel {
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(34, 197, 94, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(246, 251, 247, 0.95));
+  box-shadow: var(--shadow-sm);
+}
+
+.salonAdmin.dark-theme .monthlyReportsPanel {
+  background: linear-gradient(180deg, rgba(9, 20, 14, 0.82), rgba(6, 14, 10, 0.92));
+  border-color: rgba(34, 197, 94, 0.18);
+}
+
+.salonAdmin .monthlyReportsHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.salonAdmin .monthlyReportsHead h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.salonAdmin .monthlyReportsHead p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.salonAdmin .monthlyReportsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.salonAdmin .monthlyReportsRow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.salonAdmin .monthlyReportBtn {
+  width: 100%;
+  padding: 10px 16px;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(2, 12, 7, 0.04);
+}
+
+.salonAdmin .monthlyReportBtn:hover {
+  box-shadow: 0 12px 24px rgba(34, 197, 94, 0.14);
+}
+
+@media (max-width: 1200px) {
+  .salonAdmin .monthlyReportsRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .salonAdmin .monthlyReportsRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .salonAdmin .monthlyReportsRow {
+    grid-template-columns: 1fr;
+  }
 }
 
 .salonAdmin .reportStats {

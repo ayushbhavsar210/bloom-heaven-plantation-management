@@ -1,7 +1,26 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 function Footer() {
+  const location = useLocation();
+  const isUserRoute = location.pathname.startsWith("/user");
+
+  const quickLinks = isUserRoute
+    ? [
+        { label: "Home", to: "/user" },
+        { label: "Services", to: "/user/services" },
+        { label: "Packages", to: "/user/packages" },
+        { label: "Plantation", to: "/user/plantation" },
+      ]
+    : [
+        { label: "Home", to: "/" },
+        { label: "About Us", to: "/about" },
+        { label: "Services", to: "/services" },
+        { label: "Packages", to: "/packages" },
+        { label: "Projects", to: "/projects" },
+        { label: "Plantation", to: "/plantation" },
+        { label: "Contact", to: "/contact" },
+      ];
 
   const quickLinkStyle = {
     color: "#ccc",
@@ -50,26 +69,33 @@ function Footer() {
 
               <p>
                 <i className="fa fa-phone-alt me-3"></i>
-                +91 7041054335
+                <a
+                  href="tel:+917041054335"
+                  style={{ color: "#ccc", textDecoration: "none" }}
+                >
+                  +91 7041054335
+                </a>
               </p>
 
               <p>
                 <i className="fa fa-envelope me-3"></i>
-                info@bloomhaven.com
+                <a
+                  href="mailto:bloomheaven2533@gmail.com"
+                  style={{ color: "#ccc", textDecoration: "none" }}
+                >
+                  bloomheaven2533@gmail.com
+                </a>
               </p>
 
               <div className="d-flex justify-content-center justify-content-lg-start mt-3 gap-3">
-                <a href="#" style={iconStyle}>
-                  <i className="fab fa-facebook-f"></i>
-                </a>
-                <a href="#" style={iconStyle}>
+                <a
+                  href="https://www.instagram.com/dhwaniii_2533/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={iconStyle}
+                  aria-label="Instagram"
+                >
                   <i className="fab fa-instagram"></i>
-                </a>
-                <a href="#" style={iconStyle}>
-                  <i className="fab fa-twitter"></i>
-                </a>
-                <a href="#" style={iconStyle}>
-                  <i className="fab fa-linkedin-in"></i>
                 </a>
               </div>
             </div>
@@ -104,13 +130,11 @@ function Footer() {
                     gap: "10px",
                   }}
                 >
-                  <Link to="/" style={quickLinkStyle}>Home</Link>
-                  <Link to="/about" style={quickLinkStyle}>About Us</Link>
-                  <Link to="/services" style={quickLinkStyle}>Services</Link>
-                  <Link to="/packages" style={quickLinkStyle}>Packages</Link>
-                  <Link to="/projects" style={quickLinkStyle}>Projects</Link>
-                  <Link to="/plantation" style={quickLinkStyle}>Plantation</Link>
-                  <Link to="/contact" style={quickLinkStyle}>Contact</Link>
+                  {quickLinks.map((item) => (
+                    <Link key={item.label} to={item.to} style={quickLinkStyle}>
+                      {item.label}
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>

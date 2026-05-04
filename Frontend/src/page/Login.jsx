@@ -4,6 +4,8 @@ import { useAuth } from "../auth/AuthContext";
 import Topbar from "../components/Topbar";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { apiUrl } from "../utils/apiBase";
+import { validateLoginIdentifier, validatePassword } from "../utils/authValidation";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -12,70 +14,44 @@ const Login = () => {
   const [form, setForm] = useState({
     username: "",
     password: "",
-    role: "user",
   });
 
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    setForm({ ...form, [name]: value });
+    setError("");
+    setFieldErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
 
-    const { username, password, role } = form;
+    const nextFieldErrors = {
+      username: validateLoginIdentifier(form.username),
+      password: validatePassword(form.password, { minLength: 1 }),
+    };
 
-    if (!username || !password) {
-      setError("Please enter username and password");
+    setFieldErrors(nextFieldErrors);
+
+    if (nextFieldErrors.username || nextFieldErrors.password) {
       return;
     }
 
-    /* =========================
-        ADMIN LOGIN
-    ========================== */
-    if (
-      username === "admin" &&
-      password === "admin123" &&
-      role === "admin"
-    ) {
-      const adminUser = {
-        username: "admin",
-        role: "admin",
-      };
+    const username = String(form.username || "").trim();
+    const password = String(form.password || "");
 
-      login(adminUser);
-      navigate("/admin");
-      return;
-    }
-
-    /* =========================
-        STAFF LOGIN
-    ========================== */
-    if (
-      username === "staff" &&
-      password === "staff123" &&
-      role === "staff"
-    ) {
-      const staffUser = {
-        username: "staff",
-        role: "staff",
-      };
-
-      login(staffUser);
-      navigate("/staff");
-      return;
-    }
+    // Admin and staff must authenticate via backend so JWT token is issued.
 
     /* =========================
         USER LOGIN (Dhvani)
     ========================== */
-    if (
-      username === "dhvani" &&
-      password === "dhvani123" &&
-      role === "user"
-    ) {
+    if (username === "dhvani" && password === "dhvani123") {
       const user = {
         name: "Dhvani Panchal",
         email: "dhvani@gmail.com",
@@ -84,14 +60,63 @@ const Login = () => {
         role: "user",
       };
 
-      login(user);
-      localStorage.setItem("gardenUser", JSON.stringify(user));
+      login(user, { accessToken: "", refreshToken: "" });
       navigate("/user");
       return;
     }
 
-    // ❌ If none matched
-    setError("Invalid username, password or role");
+    try {
+      setLoading(true);
+      const response = await fetch(apiUrl("/login"), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ username, password }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || "Invalid username or password");
+      }
+
+      const apiUser = result.user;
+      const resolvedRole = String(apiUser.role || apiUser.userType || "user").toLowerCase();
+
+      if (!result.accessToken) {
+        throw new Error("Login succeeded but token is missing. Please contact support.");
+      }
+
+      const currentUser = {
+        id: apiUser.id,
+        name: apiUser.name,
+        username: apiUser.username,
+        email: apiUser.email,
+        role: resolvedRole,
+      };
+
+      login(currentUser, {
+        accessToken: result.accessToken,
+        refreshToken: result.refreshToken || "",
+      });
+
+      if (currentUser.role === "admin") {
+        navigate("/admin");
+      } else if (currentUser.role === "staff") {
+        navigate("/staff");
+      } else {
+        navigate("/user");
+      }
+    } catch (err) {
+      const message =
+        String(err?.message || "").toLowerCase().includes("failed to fetch")
+          ? "Server connection failed. Please start backend server and try again."
+          : err.message || "Login failed";
+      setError(message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -130,10 +155,15 @@ const Login = () => {
             <input
               type="text"
               name="username"
-              placeholder="Username"
+              placeholder="Username or Email"
               className="form-control mb-3"
+              autoComplete="username"
+              value={form.username}
               onChange={handleChange}
             />
+            {fieldErrors.username && (
+              <small className="text-danger d-block mb-2">{fieldErrors.username}</small>
+            )}
 
             <label className="form-label fw-semibold">Password</label>
             <input
@@ -141,22 +171,19 @@ const Login = () => {
               name="password"
               placeholder="Password"
               className="form-control mb-3"
+              autoComplete="current-password"
+              value={form.password}
               onChange={handleChange}
             />
+            {fieldErrors.password && (
+              <small className="text-danger d-block mb-2">{fieldErrors.password}</small>
+            )}
 
-            <label className="form-label fw-semibold">Select Role</label>
-            <select
-              name="role"
-              className="form-control mb-4"
-              onChange={handleChange}
+            <button
+              className="btn btn-success w-100 fw-bold py-2 shadow-sm mt-2"
+              disabled={loading}
             >
-              <option value="user">User Login</option>
-              <option value="staff">Staff Login</option>
-              <option value="admin">Admin Login</option>
-            </select>
-
-            <button className="btn btn-success w-100 fw-bold py-2 shadow-sm">
-              Login
+              {loading ? "Logging in..." : "Login"}
             </button>
           </form>
 

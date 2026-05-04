@@ -1,12 +1,13 @@
 
 const jwt = require("jsonwebtoken");
 
-const generateAccessToken = (user) => {
+const generateAccessToken = (user, forceRole = null) => {
+  const role = forceRole || user.role || "user";
   return jwt.sign(
     {
       id: user._id,
       email: user.email,
-      role: user.role
+      role
     },
     "qweuansdasdg123123",
     { expiresIn: "15m" }

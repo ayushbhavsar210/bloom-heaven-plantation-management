@@ -21,9 +21,23 @@ const auth = async (req, res, next) => {
 
     const db = getDB();
 
-    const user = await db.collection("users").findOne({
+    // Try to find user in users collection
+    let user = await db.collection("users").findOne({
       _id: new ObjectId(decoded.id)
     });
+
+    // If not found in users, try to find in staff collection
+    if (!user) {
+      user = await db.collection("staff").findOne({
+        _id: new ObjectId(decoded.id)
+      });
+
+      if (user) {
+        console.log("User found in staff collection");
+        user.role = user.role || "staff";
+        user._id = new ObjectId(decoded.id);
+      }
+    }
 
     if (!user) {
       return res.status(401).json({
@@ -32,7 +46,7 @@ const auth = async (req, res, next) => {
       });
     }
 
-    if (user.status !== "Active") {
+    if (user.status && user.status !== "Active") {
       return res.status(401).json({
         success: false,
         message: 'Account is not active.'

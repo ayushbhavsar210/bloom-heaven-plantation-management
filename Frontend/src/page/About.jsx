@@ -61,10 +61,11 @@ background: "linear-gradient(rgba(15, 66, 41, .6), rgba(15, 66, 41, .6)), url('i
               <img className="img-fluid rounded shadow" src="img/about.jpg" alt="About" />
             </div>
             <div className="col-lg-6 col-md-7 wow fadeInUp" data-wow-delay="0.3s">
-              <h1 className="display-1 text-success mb-0">25</h1>
+              <h1 className="display-1 text-success mb-0">2</h1>
               <p className="text-success mb-4 fw-bold">Years of Experience</p>
               <h1 className="display-5 mb-4">We Make Your Home Like A Garden</h1>
-              <p className="mb-4">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet</p>
+              <p className="mb-4">The work was completed with great care and attention to detail. Each step was properly planned to ensure quality, balance, and long-lasting results.
+              </p>
               <a className="btn btn-success py-3 px-5" href="">Explore More</a>
             </div>
             <div className="col-lg-3 col-md-12 wow fadeInUp" data-wow-delay="0.5s">
@@ -73,14 +74,14 @@ background: "linear-gradient(rgba(15, 66, 41, .6), rgba(15, 66, 41, .6)), url('i
                   <div className="border-start border-4 border-success ps-4">
                     <i className="fa fa-award fa-3x text-success mb-3"></i>
                     <h4 className="mb-3">Award Winning</h4>
-                    <span>Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna</span>
+                    <span>We have been recognized for excellence due to our commitment to quality, creativity, and outstanding results delivered in every project.</span>
                   </div>
                 </div>
                 <div className="col-12 col-sm-6 col-lg-12">
                   <div className="border-start border-4 border-success ps-4">
                     <i className="fa fa-users fa-3x text-success mb-3"></i>
                     <h4 className="mb-3">Dedicated Team</h4>
-                    <span>Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna</span>
+                    <span>Our skilled and passionate team works with dedication and care to ensure the best service and complete customer satisfaction.</span>
                   </div>
                 </div>
               </div>
@@ -125,7 +126,7 @@ background: "linear-gradient(rgba(15, 66, 41, .6), rgba(15, 66, 41, .6)), url('i
                     <div className="team-item rounded">
                         <img className="img-fluid" src="img/gardener-5.png" alt="" />
                         <div className="team-text">
-                            <h4 className="mb-0">Mahi</h4>
+                            <h4 className="mb-0">Mahi Patel</h4>
                             <p className="text-success">Landscape Designer</p>
                             <div className="team-social d-flex">
                                 <a className="btn btn-square rounded-circle me-2" href=""><i className="fab fa-facebook-f"></i></a>
@@ -140,7 +141,7 @@ background: "linear-gradient(rgba(15, 66, 41, .6), rgba(15, 66, 41, .6)), url('i
                     <div className="team-item rounded">
                         <img className="img-fluid" src="img/gardener-6.png" alt="" />
                         <div className="team-text">
-                            <h4 className="mb-0">Riya</h4>
+                            <h4 className="mb-0">Riya Patel</h4>
                             <p className="text-success">Garden Designer</p>
                             <div className="team-social d-flex">
                                 <a className="btn btn-square rounded-circle me-2" href=""><i className="fab fa-facebook-f"></i></a>
@@ -154,7 +155,7 @@ background: "linear-gradient(rgba(15, 66, 41, .6), rgba(15, 66, 41, .6)), url('i
                     <div className="team-item rounded">
                         <img className="img-fluid" src="img/gardener-7.png" alt="" />
                         <div className="team-text">
-                            <h4 className="mb-0">Priya</h4>
+                            <h4 className="mb-0">Priya Patel</h4>
                             <p className="text-success">Supervisor</p>
                             <div className="team-social d-flex">
                                 <a className="btn btn-square rounded-circle me-2" href=""><i className="fab fa-facebook-f"></i></a>

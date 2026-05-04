@@ -188,6 +188,19 @@
 }
 
 /* ===== CARDS & DASHBOARD ===== */
+.booking-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.booking-summary .summary-card {
+  flex: 1 1 calc(25% - 12px);
+  min-width: 220px;
+}
+
 .summary-card {
   background: white;
   padding: 25px;
@@ -475,7 +488,7 @@
 }
 
 .export-btn {
-  background: #1976d2;
+  background: #28a745;
   border: none;
   color: white;
   padding: 10px 16px;
@@ -485,7 +498,7 @@
 }
 
 .export-btn:hover {
-  background: #125ea7;
+  background: #218838;
 }
 
 /* ===============================

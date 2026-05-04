@@ -1,33 +1,102 @@
 import React, { useEffect, useState } from "react";
+import { useAuth } from "../auth/AuthContext";
+import { apiFetch } from "../utils/apiFetch";
+import { readCartItems, writeCartItems, readWishlistItems, writeWishlistItems } from "../utils/storageHelpers";
 import "./Wishlist.css";
 
 const Wishlist = () => {
+  const { isAuthenticated } = useAuth();
   const [wishlist, setWishlist] = useState([]);
 
   useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem("wishlist")) || [];
-    setWishlist(stored);
-  }, []);
+    const loadWishlist = async () => {
+      if (isAuthenticated) {
+        try {
+          const response = await apiFetch("/api/user/wishlist");
+          const data = await response.json();
+          if (data.success) {
+            setWishlist(data.data);
+          }
+        } catch (error) {
+          console.error("Error loading wishlist:", error);
+        }
+      } else {
+        setWishlist(readWishlistItems());
+      }
+    };
 
-  const removeFromWishlist = (name) => {
-    const updated = wishlist.filter((item) => item.name !== name);
-    setWishlist(updated);
-    localStorage.setItem("wishlist", JSON.stringify(updated));
+    loadWishlist();
+    window.addEventListener("wishlistUpdated", loadWishlist);
+
+    return () => {
+      window.removeEventListener("wishlistUpdated", loadWishlist);
+    };
+  }, [isAuthenticated]);
+
+  const removeFromWishlist = async (name) => {
+    if (isAuthenticated) {
+      try {
+        const response = await apiFetch("/api/user/wishlist", {
+          method: "DELETE",
+          body: JSON.stringify({ itemName: name })
+        });
+        const data = await response.json();
+        if (data.success) {
+          setWishlist(prev => prev.filter(item => item.name !== name));
+        }
+      } catch (error) {
+        console.error("Error removing from wishlist:", error);
+        alert("Error removing from wishlist. Please try again.");
+      }
+    } else {
+      const updated = wishlist.filter((item) => item.name !== name);
+      setWishlist(updated);
+      writeWishlistItems(updated);
+      window.dispatchEvent(new Event("wishlistUpdated"));
+    }
   };
 
-  const moveToCart = (item) => {
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const moveToCart = async (item) => {
+    const cartItem = {
+      cartItemId: `plant-${item.id || item.name}`,
+      id: item.id || item.name,
+      title: item.name,
+      price: Number(item.price || 0),
+      img: item.img || "",
+      quantity: 1,
+      itemType: "Plant",
+    };
 
-    const existing = cart.find((p) => p.name === item.name);
-
-    if (existing) {
-      existing.qty += 1;
+    if (isAuthenticated) {
+      try {
+        const response = await apiFetch("/api/user/cart", {
+          method: "POST",
+          body: JSON.stringify({ item: cartItem })
+        });
+        const data = await response.json();
+        if (data.success) {
+          window.dispatchEvent(new Event("cartUpdated"));
+          removeFromWishlist(item.name);
+        }
+      } catch (error) {
+        console.error("Error moving to cart:", error);
+        alert("Error moving to cart. Please try again.");
+      }
     } else {
-      cart.push({ ...item, qty: 1 });
-    }
+      const cart = readCartItems();
 
-    localStorage.setItem("cart", JSON.stringify(cart));
-    removeFromWishlist(item.name);
+      const existing = cart.find((p) => p.cartItemId === cartItem.cartItemId);
+
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push(cartItem);
+      }
+
+      writeCartItems(cart);
+      window.dispatchEvent(new Event("cartUpdated"));
+      removeFromWishlist(item.name);
+    }
   };
 
   return (

@@ -1,6 +1,7 @@
 // src/App.js
 import React from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { useAuth } from "./auth/AuthContext";
 
 /* Public */
 // import Topbar from "./components/Topbar";
@@ -13,6 +14,7 @@ import About from "./page/About";
 import Services from "./page/Services";
 import Cart from "./page/Cart";
 import Packages from "./page/Packages";
+import PackagePurchase from "./page/PackagePurchase";
 import Plantation from "./page/Plantation";
 import Project from "./page/Project";
 import Gallery from "./page/Gallery";
@@ -47,20 +49,12 @@ import UserLayout, {
   ServiceRequest,
   Support,
   // LoyaltyPoints,
-  MaintenanceCalendar,
 } from "./user/UserLayout";
 
-/* Auth / ProtectedRoute – adjust if your file name differs */
-import ProtectedRoute from "./routes/StaffProtectedRoute";
-
 function App() {
-  const location = useLocation();
+  const { currentUser } = useAuth();
 
-  // Hide site header/footer on dashboard-style routes
-  const isDashboardRoute =
-    location.pathname.startsWith("/user") ||
-    location.pathname.startsWith("/staff") ||
-    location.pathname.startsWith("/admin");
+  const isUserLoggedIn = currentUser?.role === "user";
 
   return (
     <>
@@ -71,37 +65,37 @@ function App() {
       <Routes>
         {/* PUBLIC ROUTES */}
         <Route path="/" element={<Home />} />
-        <Route path="/explore-more" element={<ExploreMore />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/packages" element={<Packages />} />
-        <Route path="/project" element={<Project />} />
-        <Route path="/gallery/rooftop" element={<Gallery />} />
-        <Route path="/gallery/restaurant" element={<RestaurantGallery />} />
-        <Route path="/gallery/home" element={<HomeGardenGallery />} />
-        <Route path="/gallery/industrial" element={<IndustrialGardenGallery />} />
-        <Route path="/plantation" element={<Plantation />} />
-        <Route path="/wishlist" element={<Wishlist />} />
-        <Route path="/testimonials" element={<Testimonials />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
+        <Route path="/explore-more" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <ExploreMore />} />
+        <Route path="/about" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <About />} />
+        <Route path="/services" element={isUserLoggedIn ? <Navigate to="/user/services" replace /> : <Services />} />
+        <Route path="/cart" element={isUserLoggedIn ? <Navigate to="/user/cart" replace /> : <Cart />} />
+        <Route path="/packages" element={isUserLoggedIn ? <Navigate to="/user/packages" replace /> : <Packages />} />
+        <Route path="/package-purchase" element={isUserLoggedIn ? <Navigate to="/user/package-purchase" replace /> : <PackagePurchase />} />
+        <Route path="/project" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <Project />} />
+        <Route path="/gallery/rooftop" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <Gallery />} />
+        <Route path="/gallery/restaurant" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <RestaurantGallery />} />
+        <Route path="/gallery/home" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <HomeGardenGallery />} />
+        <Route path="/gallery/industrial" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <IndustrialGardenGallery />} />
+        <Route path="/plantation" element={isUserLoggedIn ? <Navigate to="/user/plantation" replace /> : <Plantation />} />
+        <Route path="/wishlist" element={isUserLoggedIn ? <Navigate to="/user/wishlist" replace /> : <Wishlist />} />
+        <Route path="/testimonials" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <Testimonials />} />
+        <Route path="/contact" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <Contact />} />
+        <Route path="/login" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <Login />} />
+        <Route path="/signup" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <Signup />} />
 
         {/* PROJECT PAGES */}
-        <Route path="/projects/landscaping" element={<Landscaping />} />
-        <Route path="/projects/vertical-wall" element={<VerticalWall />} />
-        <Route path="/projects/balcony-makeover" element={<BalconyMakeover />} />
-        <Route path="/projects/lawn-development" element={<LawnDevelopment />} />
+        <Route path="/projects/landscaping" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <Landscaping />} />
+        <Route path="/projects/vertical-wall" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <VerticalWall />} />
+        <Route path="/projects/balcony-makeover" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <BalconyMakeover />} />
+        <Route path="/projects/lawn-development" element={isUserLoggedIn ? <Navigate to="/user" replace /> : <LawnDevelopment />} />
 
         {/* ADMIN ROUTES */}
         
 <Route path="/admin/*" element={<Admin />} />
 
         {/* STAFF ROUTES */}
-        {/* STAFF PANEL - base path /staffDashboard */}
-
-        <Route path="/staff/*" element={<Staff />} />
+        {/* STAFF PANEL - base path /staff - protected by Staff component itself */}
+        <Route path="/staff/*" element={currentUser?.role === "staff" ? <Staff /> : <Navigate to="/login" replace />} />
       
 
         {/* USER PANEL ROUTES */}
@@ -109,8 +103,10 @@ function App() {
           {/* /user -> dashboard */}
           <Route index element={<UserDashboard />} /> 
     <Route path="packages" element={<Packages />} /> 
+    <Route path="package-purchase" element={<PackagePurchase />} />
     <Route path="plantation" element={<Plantation />} />
     <Route path="services" element={<Services />} />
+    <Route path="cart" element={<Cart />} />
     <Route path="wishlist" element={<Wishlist />} />
 
           {/* other user routes */}
@@ -125,7 +121,6 @@ function App() {
           <Route path="service-request" element={<ServiceRequest />} />
           <Route path="support" element={<Support />} />
           {/* <Route path="loyalty" element={<LoyaltyPoints />} /> */}
-          <Route path="maintenance" element={<MaintenanceCalendar />} />
         </Route>
 
         {/* 404 FALLBACK

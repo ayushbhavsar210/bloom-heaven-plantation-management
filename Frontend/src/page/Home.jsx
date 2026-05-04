@@ -247,7 +247,7 @@ className="btn btn-success py-sm-3 px-sm-5"
               className="col-lg-6 col-md-7 wow fadeInUp"
               data-wow-delay="0.3s"
             >
-              <h1 className="display-1 text-success mb-0">25</h1>
+              <h1 className="display-1 text-success mb-0">2</h1>
               <p className="text-success mb-4">Year of Experience</p>
               <h1 className="display-5 mb-4">We Make Your Home Like A Garden</h1>
               <p className="mb-4">
@@ -603,7 +603,7 @@ className="btn btn-success py-sm-3 px-sm-5"
       {/* Quote End */}
       
       {/* Team Start */}
-<div className="container-xxl py-5">
+{/* <div className="container-xxl py-5">
   <div className="container">
     <div
       className="text-center mx-auto wow fadeInUp"
@@ -656,7 +656,7 @@ className="btn btn-success py-sm-3 px-sm-5"
       )}
     </div>
   </div>
-</div>
+</div> */}
 {/* Team End */}
 
       

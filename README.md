@@ -1,93 +1,127 @@
-# gardening-mangement
+# Gardening Management System
 
+A full-stack gardening and landscaping management platform for customers, staff, and admins. The app helps users explore services, book gardening work, purchase packages, track payments, raise complaints, and manage plant-related requests from one place.
 
+## Highlights
 
-## Getting started
+- Customer, staff, and admin dashboards
+- Services, packages, bookings, cart, wishlist, and payments
+- Plant health features and image upload support
+- Complaint, maintenance, notification, and report management
+- Email verification, authentication, and role-based access
+- Swagger API documentation for the backend
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Tech Stack
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- Frontend: React, React Router, Mantine, MUI, Bootstrap, Framer Motion
+- Backend: Node.js, Express, MongoDB, JWT, Multer, Nodemailer, Razorpay
+- API docs: Swagger UI
 
-## Add your files
+## Project Structure
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
+```text
+backend/   Express API, database config, controllers, routes, middleware
+Frontend/  React client application
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/shwetadreamit/gardening-mangement.git
-git branch -M main
-git push -uf origin main
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone <your-repo-url>
+cd gardening-mangement
 ```
 
-## Integrate with your tools
+### 2. Configure the backend
 
-* [Set up project integrations](https://gitlab.com/shwetadreamit/gardening-mangement/-/settings/integrations)
+Create a file at `backend/.env` and add the values your app needs:
 
-## Collaborate with your team
+```env
+DB_NAME=landscapingandgardenDB
+DB_URL=mongodb://127.0.0.1:27017
+MONGODB_URI=
+MONGODB_ATLAS_URI=
+MONGODB_FALLBACK_URI=
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USER=
+EMAIL_PASSWORD=
+EMAIL_FROM=
 
-## Test and Deploy
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
 
-Use the built-in continuous integration in GitLab.
+PLANT_ID_API_KEY=
+PLANT_ID_API_KEYS=
+CROP_HEALTH_API_KEY=
+CROP_HEALTH_API_KEYS=
+```
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+If you use MongoDB Atlas, set `MONGODB_URI` or `MONGODB_ATLAS_URI`. For local development, `DB_URL` is enough.
 
-***
+### 3. Install backend dependencies
 
-# Editing this README
+```bash
+cd backend
+npm install
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### 4. Install frontend dependencies
 
-## Suggestions for a good README
+```bash
+cd ..\Frontend
+npm install
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### 5. Run the app
 
-## Name
-Choose a self-explaining name for your project.
+Open two terminals:
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+```bash
+cd backend
+npm run dev
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+```bash
+cd Frontend
+npm start
+```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+The backend runs on `http://localhost:5000` and the frontend runs on `http://localhost:3000`.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## Available Scripts
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Backend
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- `npm start` - start the API server
+- `npm run dev` - start the API server with nodemon
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Frontend
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+- `npm start` - start the React development server
+- `npm run build` - create a production build
+- `npm test` - run the React test runner
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## API Documentation
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+Swagger docs are available at `http://localhost:5000/api-docs` when the backend is running.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## Main Features
+
+- Public website pages for services, projects, galleries, testimonials, and contact
+- User panel for bookings, package purchases, payments, profile, support, cart, and wishlist
+- Admin panel for management and reporting
+- Staff panel for assigned operations and workflow handling
+- Image upload support for plant-related records
+
+## Notes
+
+- The backend expects MongoDB to be available either locally or through Atlas.
+- The frontend is configured to proxy API requests to `http://localhost:5000`.
+- Some helper scripts in `backend/` are meant for maintenance and database updates.
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This project currently does not include a license file.

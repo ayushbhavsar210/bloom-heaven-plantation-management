@@ -74,11 +74,15 @@ router.get("/services/:id", servicesController.getServiceById);
  */
 router.post(
   "/services",
-  body("serviceName").notEmpty(),
-  body("description").notEmpty(),
-  body("price").notEmpty(),
-  body("duration").notEmpty(),
-  body("status").notEmpty(),
+  body("title").optional().isString(),
+  body("serviceName").optional().isString(),
+  body("price").notEmpty().isFloat({ gt: 0 }),
+  body("steps").optional().isArray(),
+  body("stepsText").optional().isString(),
+  body("description").optional().isString(),
+  body("img").optional().isString(),
+  body("durationDays").optional().isInt({ gt: 0 }),
+  body("isActive").optional().isBoolean(),
   validate,
   servicesController.createService
 );
@@ -117,7 +121,20 @@ router.post(
  *       200:
  *         description: Service updated successfully
  */
-router.put("/services/:id", validate, servicesController.updateService);
+router.put(
+  "/services/:id",
+  body("title").optional().isString(),
+  body("serviceName").optional().isString(),
+  body("price").optional().isFloat({ gt: 0 }),
+  body("steps").optional().isArray(),
+  body("stepsText").optional().isString(),
+  body("description").optional().isString(),
+  body("img").optional().isString(),
+  body("durationDays").optional().isInt({ gt: 0 }),
+  body("isActive").optional().isBoolean(),
+  validate,
+  servicesController.updateService
+);
 
 /**
  * @swagger

@@ -5,6 +5,8 @@ import { useAuth } from "../auth/AuthContext";
 function Navbar() {
   const { currentUser, logout } = useAuth();
 
+  const homePath = "/";
+
   const linkBase = {
     position: "relative",
     fontSize: "16px",
@@ -34,7 +36,7 @@ function Navbar() {
 
         {/* LOGO */}
         <Link
-          to="/"
+          to={homePath}
           className="navbar-brand d-flex align-items-center px-4"
           style={{ textDecoration: "none" }}
         >
@@ -76,7 +78,7 @@ function Navbar() {
           >
 
             <NavLink
-              to="/"
+              to={homePath}
               end
               style={({ isActive }) =>
                 isActive ? { ...linkBase, ...activeLink } : linkBase

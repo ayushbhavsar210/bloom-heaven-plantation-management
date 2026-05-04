@@ -4,7 +4,7 @@ import { Box } from "@mantine/core";
 
 const CommonTable = ({ columns, data, showSelection = false }) => {
   return (
-    <Box>
+    <Box style={{ width: "100%", overflowX: "auto" }}>
       <MantineReactTable
         columns={columns}
         data={data}
@@ -25,12 +25,27 @@ const CommonTable = ({ columns, data, showSelection = false }) => {
         enableGlobalFilter={false}
         enableDensityToggle={false}
         enableFullScreenToggle={false}
+        enableColumnResizing
+        defaultColumn={{
+          minSize: 120,
+          size: 180,
+          maxSize: 480,
+        }}
 
         /* STYLE */
+        mantineTableContainerProps={{
+          style: {
+            width: "100%",
+            overflowX: "auto",
+          },
+        }}
         mantineTableProps={{
           striped: true,
           highlightOnHover: true,
           withBorder: true,
+          style: {
+            minWidth: "max-content",
+          },
         }}
       />
     </Box>

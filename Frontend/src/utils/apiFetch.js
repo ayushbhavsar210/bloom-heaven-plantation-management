@@ -1,13 +1,25 @@
+import {
+    clearSessionTokens,
+    getSessionAccessToken,
+    getSessionRefreshToken,
+    setSessionTokens,
+} from "./authSession";
+
 const API_BASE = "http://localhost:5000";
 
 export const apiFetch = async (url, options = {}) => {
-    let accessToken = localStorage.getItem("accessToken");
-    const refreshToken = localStorage.getItem("refreshToken");
+    let accessToken = localStorage.getItem("accessToken") || getSessionAccessToken();
+    const refreshToken = localStorage.getItem("refreshToken") || getSessionRefreshToken();
+    const isFormData = options?.body instanceof FormData;
 
     const headers = {
-        "Content-Type": "application/json",
         ...(options.headers || {})
     };
+
+    // Let browser set multipart boundary automatically for FormData uploads.
+    if (!isFormData && !headers["Content-Type"]) {
+        headers["Content-Type"] = "application/json";
+    }
 
     if (accessToken) {
         headers["Authorization"] = `Bearer ${accessToken}`;
@@ -21,7 +33,7 @@ export const apiFetch = async (url, options = {}) => {
     // If token expired
     if (response.status === 401 && refreshToken) {
         try {
-            const refreshRes = await fetch(`${API_BASE} / refresh - token`, {
+            const refreshRes = await fetch(`${API_BASE}/api/refresh-token`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -36,6 +48,7 @@ export const apiFetch = async (url, options = {}) => {
 
                 // Save new token
                 localStorage.setItem("accessToken", newAccessToken);
+                setSessionTokens({ accessToken: newAccessToken, refreshToken });
 
                 // Retry original request
                 headers["Authorization"] = `Bearer ${newAccessToken}`;
@@ -49,12 +62,14 @@ export const apiFetch = async (url, options = {}) => {
             }
         } catch (err) {
             localStorage.clear();
+            clearSessionTokens();
             window.location.href = "/login";
             return;
         }
 
         // If refresh token invalid → logout
         localStorage.clear();
+        clearSessionTokens();
         window.location.href = "/login";
         return;
     }

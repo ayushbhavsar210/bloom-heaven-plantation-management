@@ -4,7 +4,16 @@ const { ObjectId } = require('mongodb');
 exports.getNotifications = async (req, res, next) => {
     try {
         const db = getDB();
-        const notifications = await db.collection("notifications").find().toArray();
+        const query = {};
+        if (req.query.username) {
+            query.username = String(req.query.username).trim();
+        }
+
+        const notifications = await db
+            .collection("notifications")
+            .find(query)
+            .sort({ createdAt: -1 })
+            .toArray();
         res.json({ success: true, data: notifications });
     } catch (error) { next(error); }
 };

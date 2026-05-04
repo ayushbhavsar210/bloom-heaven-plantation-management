@@ -3,15 +3,89 @@ import Topbar from "../components/Topbar";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { Link } from "react-router-dom";
+import { API_BASE } from "../utils/apiBase";
 
 const Contact = () => {
-  
   const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    mobile: "",
+    message: "",
+  });
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 800);
     return () => clearTimeout(timer);
   }, []);
+
+  const handleInputChange = (e) => {
+    const { id, value } = e.target;
+    setFormData((prev) => ({ ...prev, [id]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const subject = formData.subject.trim();
+    const mobile = formData.mobile.trim();
+    const message = formData.message.trim();
+
+    if (!name) {
+      alert("Please enter your name.");
+      return;
+    }
+
+    if (!email) {
+      alert("Please enter your email.");
+      return;
+    }
+
+    if (!message) {
+      alert("Please enter your message.");
+      return;
+    }
+
+    const composedMessage = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Mobile: ${mobile || "-"}`,
+      "",
+      message,
+    ].join("\n");
+
+    try {
+      setSubmitting(true);
+      const response = await fetch(`${API_BASE}/complaints`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: name,
+          subject: subject || "Contact Us Query",
+          category: "Contact Us",
+          message: composedMessage,
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || "Unable to send message");
+      }
+
+      alert("Your message has been sent successfully!");
+      setFormData({ name: "", email: "", subject: "", mobile: "", message: "" });
+    } catch (error) {
+      alert(error.message || "Unable to send message right now.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -59,42 +133,77 @@ const Contact = () => {
               <h1 className="display-5 mb-5 fw-bold">If You Have Any Query, Please Contact Us</h1>
               <p className="mb-4">Our team is ready to help you create the garden of your dreams. Feel free to reach out via the form below.</p>
               
-              <form>
+              <form onSubmit={handleSubmit}>
                 <div className="row g-3">
                   <div className="col-md-6">
                     <div className="form-floating">
-                      <input type="text" className="form-control" id="name" placeholder="Your Name" />
+                      <input
+                        type="text"
+                        className="form-control"
+                        id="name"
+                        placeholder="Your Name"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                      />
                       <label htmlFor="name">Your Name</label>
                     </div>
                   </div>
                   <div className="col-md-6">
                     <div className="form-floating">
-                      <input type="email" className="form-control" id="email" placeholder="Your Email" />
+                      <input
+                        type="email"
+                        className="form-control"
+                        id="email"
+                        placeholder="Your Email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                      />
                       <label htmlFor="email">Your Email</label>
                     </div>
                   </div>
                   <div className="col-12">
                     <div className="form-floating">
-                      <input type="text" className="form-control" id="subject" placeholder="Subject" />
+                      <input
+                        type="text"
+                        className="form-control"
+                        id="subject"
+                        placeholder="Subject"
+                        value={formData.subject}
+                        onChange={handleInputChange}
+                      />
                       <label htmlFor="subject">Subject</label>
                     </div>
                   </div>
                   <div className="col-12">
                     <div className="form-floating">
-                      <input type="text" className="form-control" id="mobile" placeholder="Your Mobile" />
+                      <input
+                        type="text"
+                        className="form-control"
+                        id="mobile"
+                        placeholder="Your Mobile"
+                        value={formData.mobile}
+                        onChange={handleInputChange}
+                      />
                       <label htmlFor="mobile">Your Mobile</label>
                     </div>
                   </div>
 
                   <div className="col-12">
                     <div className="form-floating">
-                      <textarea className="form-control" placeholder="Leave a message here" id="message" style={{ height: "150px" }}></textarea>
+                      <textarea
+                        className="form-control"
+                        placeholder="Leave a message here"
+                        id="message"
+                        style={{ height: "150px" }}
+                        value={formData.message}
+                        onChange={handleInputChange}
+                      ></textarea>
                       <label htmlFor="message">Message</label>
                     </div>
                   </div>
                   <div className="col-12">
-                    <button className="btn btn-success py-3 px-5 w-100 shadow-sm" type="submit">
-                      Send Message <i className="fa fa-paper-plane ms-2"></i>
+                    <button className="btn btn-success py-3 px-5 w-100 shadow-sm" type="submit" disabled={submitting}>
+                      {submitting ? "Sending..." : "Send Message"} <i className="fa fa-paper-plane ms-2"></i>
                     </button>
                   </div>
                 </div>

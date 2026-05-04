@@ -56,6 +56,10 @@
   text-align: center;
   transition: 0.3s ease;
   animation: fadeIn 0.6s ease forwards;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 510px;
 }
 
 .plant-card:hover {
